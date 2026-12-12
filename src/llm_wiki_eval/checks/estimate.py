@@ -19,9 +19,9 @@ from llm_wiki_eval.wiki.document import parse_document
 from llm_wiki_eval.wiki.sentences import all_sentences
 
 CLAIMS_PER_SENTENCE = 1.5
-"""A sentence often holds more than one Claim. This and the numbers below come from the `eval` of
-the 33-Article sample Wiki with Claude Haiku that docs/results records: 1279 Claims from 856
-sentences and table rows. Claude Sonnet extracted 1071."""
+"""A sentence often holds more than one Claim. Unless they say otherwise, this and the numbers
+below come from the `eval` of the 33-Article sample Wiki with Claude Haiku that docs/results
+records: 1279 Claims from 856 sentences and table rows. Claude Sonnet extracted 1071."""
 COMPARATIVE_SHARE = 0.05
 """The share of Claims taken to be comparative in an Article with two or more linked Raw Sources.
 It was 56 of 1247."""
@@ -185,12 +185,14 @@ def _judge_calls(
     """
     shared = expected_tokens(shared_chars)
     reads = count - 1 if whole else math.floor(count * SHARED_PASSAGE_SHARE)
-    for left in reversed(range(count)):
+    for number in range(count):
+        is_read = number >= count - reads
+        is_written = whole and number == 0 and reads > 0
         yield LLMCall(
             input_tokens=expected_tokens(shared_chars + claim_chars),
             output_tokens=VERDICT_TOKENS,
-            cache_write_tokens=shared if whole and left == reads > 0 else 0,
-            cache_read_tokens=shared if left < reads else 0,
+            cache_write_tokens=shared if is_written else 0,
+            cache_read_tokens=shared if is_read else 0,
         )
 
 

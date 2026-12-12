@@ -59,15 +59,16 @@ is then kept without a line.
 A Claim can also leave out the one detail that is wrong. So code compares the words of each sentence
 with its Claims, without an LLM. It looks for three things:
 
-- **Numbers** in digits, also in dates and in names such as `V2`. "$5 million" is lost when the Claim
-  says "$5", but "5 m" is not when it says "5", since the "m" may stand for meters
+- **Numbers** in digits, also in dates and in names such as `V2`. "$5 million" and "$5M" are lost
+  when the Claim says "$5". Without a currency sign, a lost letter is not noticed: "64K" may be kilobytes,
+  and "5 m" meters. Nor is a scale that the Claim adds
 - **Inline code**, however it is quoted or spaced. For a function such as `age(birthdate)`, the name is
   enough: the names of its parameters are not compared
 - **Negations**, such as "not", "never" and "without"
 
-Sentences that lost one join the same second call as those left out. If the new Claims lose
-a detail that the first ones had, the first ones are kept. What is still lost is listed in the report as a Lost Detail, with
-the line of its sentence.
+Sentences that lost one join the same second call as those left out. If the new Claims lose a detail that
+the first ones had, the first ones are kept. What is still lost is listed in the report as a Lost Detail,
+with the line of its sentence.
 
 **A sentence that is not listed may still have lost something.** A condition, a name or a number written
 as a word is not looked for. The comparison also allows for rewording, such as "isn't" for "is not" or
@@ -203,6 +204,8 @@ the 33-Article sample. It also allows for, or assumes:
 - as many calls at once as `--concurrency` allows
 - the 3 largest chunks of each Raw Source
 - whole Raw Sources read from the cache, and 30% of the passages, since some Claims share one
+
+The two shares of Claims are rounded up for each Article, so a short one gets more than its share.
 
 For the sample it expects 1296 Claims and $1.05. The recorded run found 1279 Claims and cost $0.98. With
 Claude Sonnet extracting, it expects $2.69 and the run cost $1.91, because Sonnet extracts fewer Claims.

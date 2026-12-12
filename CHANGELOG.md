@@ -17,7 +17,7 @@ Changes that users of llm-wiki-eval will notice, newest first. The format follow
 
 - `eval` no longer drops a good Claim when its second question about a sentence brings back one detail but
   loses another ([#80](https://github.com/amitbaz/llm-wiki-eval/issues/80)).
-- `eval` notices when a number loses its scale, such as "$5 million" that becomes "$5" in the Claim
+- `eval` notices when a number loses its scale, such as "$5 million" or "$5M" that becomes "$5" in the Claim
   ([#80](https://github.com/amitbaz/llm-wiki-eval/issues/80)).
 
 ## 0.2.0 - 2026-12-12

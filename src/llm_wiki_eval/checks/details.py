@@ -31,16 +31,20 @@ _NUMBER_RE = re.compile(
     r"(?P<version>(?<![A-Za-z])v|\bversion\s+)?"
     r"(?:(?P<date>(?<!\d)\d{4}-\d{2}(?:-\d{2})?(?![\d-]))"
     r"|(?P<number>\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d+)?|\d+(?:\.\d+)*)"
-    r"(?:(?P<ordinal>st|nd|rd|th)\b|(?P<gap>[\s-]?)(?P<scale>thousand|million|billion|trillion|bn|[KMB])\b)?)",
+    r"(?:(?P<ordinal>st|nd|rd|th)\b|[\s-]?(?P<scale>thousand|million|billion|trillion|bn|tn|mm|[KMBT])\b)?)",
     re.IGNORECASE,
 )
 _CITATION_RE = re.compile(r"\[\d+\]")
 _SCALES = {
     "k": 3, "thousand": 3, "m": 6, "million": 6, "b": 9, "bn": 9, "billion": 9, "trillion": 12,
+    "mm": 6, "t": 12, "tn": 12,
 }  # fmt: skip
 """Suffix -> how many zeros it stands for."""
+_SCALE_LETTERS = frozenset(["k", "m", "mm", "b", "t"])
+_CURRENCY_RE = re.compile(r"[$\u20ac\u00a3\u00a5]\s?$")
 _RANGE_RE = re.compile(
-    r"\s*(?:,|[-\u2013\u2014]|\b(?:to|and|or)\b)\s*(?:(?:and|or)\s+)?[$\u20ac\u00a3]?",
+    r"\s*(?:,|[-\u2013\u2014]|\b(?:to|and|or)\b)\s*(?:(?:and|or)\s+)?"
+    r"(?:(?:over|about|around|nearly|almost|roughly|up to|more than)\s+)?[$\u20ac\u00a3\u00a5]?",
     re.IGNORECASE,
 )
 """What stands between two numbers that share the scale of the second, as in "5 to 10 million"."""
@@ -97,10 +101,10 @@ def _values(match: re.Match[str]) -> set[str]:
 
 
 def _may_be_a_unit(match: re.Match[str]) -> bool:
-    """Whether the scale may be something else, such as the meters of "5 m" or the kelvins of
-    "5 K"."""
-    scale = match["scale"]
-    return len(scale) == 1 and (bool(match["gap"]) or scale in "mb")
+    """Whether the scale may be something else, such as the meters of "5 m", the kilobytes of "64K"
+    or the millimeters of "5 mm". After a currency sign it can't be."""
+    is_money = _CURRENCY_RE.search(match.string, 0, match.start())
+    return match["scale"].lower() in _SCALE_LETTERS and not is_money
 
 
 def numbers_in_words(text: str) -> set[str]:
@@ -136,7 +140,8 @@ def _scaled_numbers(claim: str) -> Iterator[str]:
 
 
 def _numbers_held(claim: str) -> set[str]:
-    """Everything the Claim says in numbers, also in words, as `_values` gives it."""
+    """Everything the Claim says in numbers, also in words, as `_values` gives it. One with a scale
+    is held without it too: the sentence may have the scale elsewhere, as in "5 to 10 million"."""
     held = set(_scaled_numbers(claim))
     for match in _NUMBER_RE.finditer(claim):
         if match["date"]:
