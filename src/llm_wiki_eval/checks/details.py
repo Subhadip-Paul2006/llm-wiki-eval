@@ -31,7 +31,7 @@ _NUMBER_RE = re.compile(
     r"(?P<version>(?<![A-Za-z])v|\bversion\s+)?"
     r"(?:(?P<date>(?<!\d)\d{4}-\d{2}(?:-\d{2})?(?![\d-]))"
     r"|(?P<number>\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d+)?|\d+(?:\.\d+)*)"
-    r"(?:(?P<ordinal>st|nd|rd|th)\b|\s?(?P<scale>thousand|million|billion|trillion|bn|[KMB])\b)?)",
+    r"(?:(?P<ordinal>st|nd|rd|th)\b|(?P<gap>[\s-]?)(?P<scale>thousand|million|billion|trillion|bn|[KMB])\b)?)",
     re.IGNORECASE,
 )
 _CITATION_RE = re.compile(r"\[\d+\]")
@@ -39,6 +39,11 @@ _SCALES = {
     "k": 3, "thousand": 3, "m": 6, "million": 6, "b": 9, "bn": 9, "billion": 9, "trillion": 12,
 }  # fmt: skip
 """Suffix -> how many zeros it stands for."""
+_RANGE_RE = re.compile(
+    r"\s*(?:,|[-\u2013\u2014]|\b(?:to|and|or)\b)\s*(?:(?:and|or)\s+)?[$\u20ac\u00a3]?",
+    re.IGNORECASE,
+)
+"""What stands between two numbers that share the scale of the second, as in "5 to 10 million"."""
 _UNITS = (
     "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
     "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
@@ -70,6 +75,15 @@ def _plain(number: str) -> str:
     return number.removesuffix(".0") if number.count(".") == 1 else number
 
 
+def _scaled(number: str, scale: str) -> str | None:
+    """The number written out, such as 2500000 for "2.5 million"; None when that is no whole one."""
+    whole, _, fraction = number.partition(".")
+    zeros = _SCALES[scale.lower()]
+    if "." in fraction or len(fraction) > zeros:
+        return None
+    return _plain(whole + fraction.ljust(zeros, "0"))
+
+
 def _values(match: re.Match[str]) -> set[str]:
     """The ways to write what the match says, any of which a Claim may hold instead."""
     number = _plain(match["number"])
@@ -77,13 +91,16 @@ def _values(match: re.Match[str]) -> set[str]:
         return {f"v{number}"}
     if match["ordinal"]:
         return {number, f"{number}th"}
-    values = {number}
-    if match["scale"] and number.count(".") < 2:
-        whole, _, fraction = number.partition(".")
-        zeros = _SCALES[match["scale"].lower()]
-        if len(fraction) <= zeros:
-            values.add(_plain(whole + fraction.ljust(zeros, "0")))
-    return values
+    if match["scale"] and (scaled := _scaled(number, match["scale"])):
+        return {number, scaled} if _may_be_a_unit(match) else {scaled}
+    return {number}
+
+
+def _may_be_a_unit(match: re.Match[str]) -> bool:
+    """Whether the scale may be something else, such as the meters of "5 m" or the kelvins of
+    "5 K"."""
+    scale = match["scale"]
+    return len(scale) == 1 and (bool(match["gap"]) or scale in "mb")
 
 
 def numbers_in_words(text: str) -> set[str]:
@@ -92,11 +109,42 @@ def numbers_in_words(text: str) -> set[str]:
     return {str(_WORD_VALUES[word]) for word in words & _WORD_VALUES.keys()}
 
 
+def _in_digits(text: str) -> str:
+    """The text in lower case, with the numbers it has as words in digits: "5 million" for "five
+    million" or "five-million", and "1 million" for "a million"."""
+
+    def digits(match: re.Match[str]) -> str:
+        word = match[0]
+        first, _, rest = word.partition("-")
+        if word in _WORD_VALUES:
+            return str(_WORD_VALUES[word])
+        return f"{_WORD_VALUES[first]} {rest}" if first in _WORD_VALUES and rest else word
+
+    text = re.sub(r"\ban?(?=[\s-](?:thousand|million|billion|trillion)\b)", "one", text.lower())
+    return _WORD_RE.sub(digits, text)
+
+
+def _scaled_numbers(claim: str) -> Iterator[str]:
+    """Those with a scale, also in words, written out. In "5 to 10 million" both have one."""
+    text = _in_digits(claim)
+    scale, start = None, 0
+    for match in reversed(list(_NUMBER_RE.finditer(text))):
+        shared = scale if _RANGE_RE.fullmatch(text, match.end(), start) else None
+        scale, start = match["scale"] or shared, match.start()
+        if scale and match["number"] and (scaled := _scaled(_plain(match["number"]), scale)):
+            yield scaled
+
+
 def _numbers_held(claim: str) -> set[str]:
     """Everything the Claim says in numbers, also in words, as `_values` gives it."""
-    held: set[str] = set()
+    held = set(_scaled_numbers(claim))
     for match in _NUMBER_RE.finditer(claim):
-        held |= set(map(_plain, match["date"].split("-"))) if match["date"] else _values(match)
+        if match["date"]:
+            held |= set(map(_plain, match["date"].split("-")))
+            continue
+        held |= _values(match)
+        if match["scale"] and not match["version"]:
+            held.add(_plain(match["number"]))
     if re.search(r"\b(?:versions|releases?)\b", claim, re.IGNORECASE):
         held |= {f"v{number}" for number in held if number[0].isdigit()}
     words = set(_WORD_RE.findall(claim.lower()))

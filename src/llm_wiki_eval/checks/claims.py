@@ -90,6 +90,7 @@ EXTRACT_PROMPT_CHARS = len(_EXTRACT_PROMPT.format(article=""))
 FOLLOW_UP_CHARS = len(_FOLLOW_UP.format(left_out="") + _LOST_DETAILS.format(lost_details=""))
 """The extraction prompt without the Article, and what the follow-up adds to it without the
 sentences it asks about, for cost estimates."""
+REFORMULATE_PROMPT_CHARS = len(_REFORMULATE_PROMPT.format(claim=""))
 
 
 def claim_prompts() -> tuple[str, ...]:
@@ -205,7 +206,7 @@ class ClaimExtractor:
         those that lost a detail.
 
         When that answer is broken, nothing changes: the Claims of the first are still good. So are
-        those of a sentence for which the new ones lose more details.
+        those of a sentence for which the new ones lose a detail that the first had.
         """
         lost = self.lost_details(extracted)
         asked = sorted([*self.left_out(extracted), *lost])
@@ -223,7 +224,7 @@ class ClaimExtractor:
             number: claims
             for number, claims in answered.items()
             if number not in lost
-            or (claims and len(self._lost(number, claims)) <= len(lost[number]))
+            or (claims and set(self._lost(number, claims)) <= set(lost[number]))
         }
         return replace(extracted, by_sentence={**extracted.by_sentence, **found})
 

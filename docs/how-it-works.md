@@ -59,13 +59,14 @@ is then kept without a line.
 A Claim can also leave out the one detail that is wrong. So code compares the words of each sentence
 with its Claims, without an LLM. It looks for three things:
 
-- **Numbers** in digits, also in dates and in names such as `V2`
+- **Numbers** in digits, also in dates and in names such as `V2`. "$5 million" is lost when the Claim
+  says "$5", but "5 m" is not when it says "5", since the "m" may stand for meters
 - **Inline code**, however it is quoted or spaced. For a function such as `age(birthdate)`, the name is
   enough: the names of its parameters are not compared
 - **Negations**, such as "not", "never" and "without"
 
-Sentences that lost one join the same second call as those left out. If the new Claims lose more than
-the first ones, the first ones are kept. What is still lost is listed in the report as a Lost Detail, with
+Sentences that lost one join the same second call as those left out. If the new Claims lose
+a detail that the first ones had, the first ones are kept. What is still lost is listed in the report as a Lost Detail, with
 the line of its sentence.
 
 **A sentence that is not listed may still have lost something.** A condition, a name or a number written
@@ -190,31 +191,30 @@ under 512 tokens are too short for the cache.
 
 ## Why the estimate is rough
 
-The number of Claims is only known after the LLM has extracted them. The estimate assumes 1.1 per
-sentence, list item or table row, a little more than the 1.06 in a run on the 6-Article sample wiki. It
-also allows for, or assumes:
+The number of Claims is only known after the LLM has extracted them. The estimate assumes 1.5 per
+sentence, list item or table row, as in the [last recorded run](results/README.md#the-new-extraction) on
+the 33-Article sample. It also allows for, or assumes:
 
 - the sentence numbers in the prompt, and a second call per Article about a fifth of its sentences, though
   that is only made when some were left out or lost a detail
-- 2.3 characters per token, as in that run
+- a second chance for 7% of the Claims: one call to reword the Claim, one for each linked Raw Source that
+  is judged by its passages, and 3 for other Raw Sources
+- 2.3 characters per token
 - as many calls at once as `--concurrency` allows
 - the 3 largest chunks of each Raw Source
-- whole Raw Sources read from the cache, but not passages, although some Claims do share one
+- whole Raw Sources read from the cache, and 30% of the passages, since some Claims share one
 
-Expect to pay more than it says. Since extraction accounts for every sentence, it gives more Claims: 1279
-in the [last recorded run](results/README.md#the-new-extraction) on the 33-Article sample, where the
-estimate expects 957. That run cost $0.98 instead of $0.73.
+For the sample it expects 1296 Claims and $1.05. The recorded run found 1279 Claims and cost $0.98. With
+Claude Sonnet extracting, it expects $2.69 and the run cost $1.91, because Sonnet extracts fewer Claims.
 
-When an Article links to two or more Raw Sources, the estimate takes 15% of its Claims to be
+**Your Wiki can differ from the sample.** More of its Claims may be Not Found, and each takes several
+calls. When an Article links to two or more Raw Sources, the estimate takes 5% of its Claims to be
 Comparative Claims: one call each instead of one per Raw Source, but with the whole text of all of
-them. In one run on the sample wiki, when it had 6 Articles, the share was 31 of 214. A wiki whose
-Articles compare their sources more often costs more than the estimate says, and one that rarely does
-costs less.
+them. In the recorded run the share was 56 of 1247. A wiki whose Articles compare their sources more often
+can cost more than the estimate says.
 
 It leaves out:
 
-- the second chance: one call to reword the Claim, up to one per linked Raw Source, and up to 3 for
-  the others
 - Claims judged against a whole Raw Source because no chunk shares a word with them
 - the LLM's thinking, and asking again after a cut-off answer. For a long Article, this can make
   extracting the Claims cost several times what the estimate has for it

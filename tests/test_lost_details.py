@@ -120,12 +120,36 @@ def test_the_first_claims_stay_when_the_follow_up_loses_more(
     assert listed["lost_details"] == ["`eco`"]
 
 
+def test_the_first_claims_stay_when_the_follow_up_loses_another_detail(
+    make_wiki: MakeWiki, tmp_path: Path
+) -> None:
+    sentence, weight, parts = (
+        "It has 5 parts and weighs 20 kg.",
+        "It weighs 20 kg.",
+        "It has 5 parts.",
+    )
+    llm = FakeLLM(
+        claims={"# Alpha": [(weight, sentence)]}, claims_again={"# Alpha": [(parts, sentence)]}
+    )
+
+    article = run(wiki_of(make_wiki, sentence), tmp_path / "out", llm)
+
+    assert len(extraction_prompts(llm)) == 2
+    assert claims_of(article) == [weight]
+    [listed] = article["sentences_with_lost_details"]
+    assert listed["lost_details"] == ["5"]
+
+
 LOST = [
     ("It has 5 parts.", ["It has parts."], ["5"]),
     ("It has 1 part.", ["V1 has a part."], ["1"]),
     ("The V2 docs add a part.", ["The docs add a part."], ["V2"]),
     ("It came out on 2024-12-30.", ["It came out in 2024."], ["2024-12-30"]),
     ("It costs 1,500 or 2.5 million.", ["It costs 1,500."], ["2.5 million"]),
+    ("It costs $5 million.", ["It costs $5."], ["5 million"]),
+    ("It costs $5 million.", ["It costs $5 billion."], ["5 million"]),
+    ("It costs $5M.", ["It costs $5."], ["5M"]),
+    ("It has 42k stars.", ["It has 42 stars."], ["42k"]),
     ("Use `a >= 5` here.", ["Use a comparison here."], ["`a >= 5`"]),
     ("Use `a >= 5` here.", ["Use a > 5 here."], ["`a >= 5`"]),
     ("Use `contains` here.", ["Use notcontains here."], ["`contains`"]),
@@ -160,6 +184,17 @@ REWORDED = [
     ("It is not only red but also blue.", ["It is red.", "It is blue."]),
     ("It has 5 parts and weighs 1,500 kg.", ["It has five parts.", "It weighs 1500 kg."]),
     ("It costs 2.5 million.", ["It costs 2,500,000."]),
+    ("It costs 5 million.", ["It costs five million."]),
+    ("It costs 1 million.", ["It costs a million."]),
+    ("It costs 5 million dollars.", ["It is a 5-million-dollar lamp."]),
+    ("It costs $5 million.", ["It costs $5M."]),
+    ("It costs $5 million to $10 million.", ["It costs $5 to $10 million."]),
+    ("It costs $5 million to $10 million.", ["It costs $5-10 million."]),
+    ("It costs 5 million to 10 million.", ["It costs between five and ten million."]),
+    ("It costs 5 to 10 million.", ["It costs 5 million to 10 million."]),
+    ("It is 5 m wide.", ["It is 5 meters wide."]),
+    ("It took 5m.", ["It took 5 minutes."]),
+    ("It is 5 K cold.", ["It is 5 kelvins cold."]),
     ("It is the 3rd one.", ["It is the third one."]),
     ("It came out on 2024-12-05.", ["It came out on December 5, 2024."]),
     ("It came out on December 5, 2024.", ["It came out on 2024-12-05."]),

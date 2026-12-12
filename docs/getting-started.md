@@ -114,13 +114,13 @@ Before any LLM call, it prints an estimate and asks:
 ```text
 ╭─ Estimate for claude-haiku-5-5 ──────────────────────────────────────────────╮
 │ Articles:  1                                                                 │
-│ Claims:    about 24                                                          │
-│ LLM calls: about 46 (108K input, 17K of it cached, 9K output tokens)         │
-│ Cost:      about $0.01                                                       │
+│ Claims:    about 32                                                          │
+│ LLM calls: about 82 (167K input, 41K of it cached, 17K output tokens)        │
+│ Cost:      about $0.02                                                       │
 │ Duration:  under a minute, making up to 4 LLM calls at once                  │
-│ Not counted: for each Claim Not Found in its linked Raw Sources, up to 4     │
-│ more LLM calls plus one per linked Raw Source.                               │
-│ Assumed: 15% of the Claims in an Article with two or more linked Raw Sources │
+│ Assumed: 7% of the Claims are Not Found in their linked Raw Sources, each    │
+│ taking up to 4 more LLM calls plus one per linked Raw Source.                │
+│ Assumed: 5% of the Claims in an Article with two or more linked Raw Sources  │
 │ are Comparative Claims, each taking one LLM call with the whole text of all  │
 │ of them.                                                                     │
 │ Claims guessed from sentences, before extraction.                            │

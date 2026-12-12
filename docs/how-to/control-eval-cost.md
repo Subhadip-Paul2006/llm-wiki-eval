@@ -16,26 +16,20 @@ in a terminal:
 ```text
 Estimate for claude-haiku-5-5 (Claims guessed from sentences, before extraction):
   Articles:  33
-  Claims:    about 957
-  LLM calls: about 2468 (8.6M input, 4.2M of it cached, 441K output tokens)
-  Cost:      about $0.73
-  Duration:  about 16 minutes, making up to 4 LLM calls at once
-  Not counted: for each Claim Not Found in its linked Raw Sources, up to 4 more LLM calls plus one per linked Raw Source.
-  Assumed: 15% of the Claims in an Article with two or more linked Raw Sources are Comparative Claims, each taking one LLM call with the whole text of all of them.
+  Claims:    about 1296
+  LLM calls: about 4150 (9.7M input, 4.1M of it cached, 845K output tokens)
+  Cost:      about $1.05
+  Duration:  about 30 minutes, making up to 4 LLM calls at once
+  Assumed: 7% of the Claims are Not Found in their linked Raw Sources, each taking up to 4 more LLM calls plus one per linked Raw Source.
+  Assumed: 5% of the Claims in an Article with two or more linked Raw Sources are Comparative Claims, each taking one LLM call with the whole text of all of them.
 Dry run: no LLM call made.
 ```
 
-**Expect to pay more than it says.** The [last recorded run](../results/README.md#the-new-extraction) on the
-sample wiki cost $0.98 instead of $0.73, because it found 1279 Claims instead of 957. The Claim count is
-a guess made from the text, and so is the share of
-[Comparative Claims](../how-it-works.md#claims-that-compare-sources), which have longer prompts. The extra
-calls for Claims that are Not Found are not counted.
-
-An older run, when the sample wiki had 6 Articles, found 214 Claims, made 414 LLM calls, cost $0.21 and
-took about 11 minutes, one call at a time. That was before
-[prompts were cached](../how-it-works.md#what-is-cached). The estimate for those 6 Articles is now $0.16,
-and would be $0.24 without the cache.
-[How it works](../how-it-works.md#why-the-estimate-is-rough) explains the rest.
+**This is a rough guess.** The [last recorded run](../results/README.md#the-new-extraction) on the
+sample wiki cost $0.98, and found 1279 Claims. The Claim count is a guess made from the text, and so are
+the two shares under "Assumed". A Wiki with more unsupported Claims, or more
+[Claims that compare sources](../how-it-works.md#claims-that-compare-sources), can cost more than the
+estimate says. [How it works](../how-it-works.md#why-the-estimate-is-rough) explains the rest.
 
 ## Judge fewer Articles
 

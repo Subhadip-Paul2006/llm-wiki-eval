@@ -13,6 +13,7 @@ from llm_wiki_eval.checks.details import details, numbers_in_words
 from llm_wiki_eval.checks.estimate import (
     ALL_ARTICLES,
     COMPARATIVE_SHARE,
+    NOT_FOUND_SHARE,
     VERDICT_TOKENS,
     ArticleSelection,
     Estimate,
@@ -35,6 +36,7 @@ from llm_wiki_eval.checks.workers import Workers
 __all__ = [
     "ALL_ARTICLES",
     "COMPARATIVE_SHARE",
+    "NOT_FOUND_SHARE",
     "SILENT",
     "VERDICT_TOKENS",
     "ArticleSelection",

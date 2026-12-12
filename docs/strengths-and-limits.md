@@ -168,15 +168,15 @@ in the next.
 | --- | --- | --- |
 | Measured cost of `eval` per Article | $0.030 | $0.040 |
 
-Your cost depends on the length of your Articles and the number of sources they link to. **The estimate
-shown before a run is too low today**: for the sample it says $0.73, and the run cost $0.98
-([#80](https://github.com/amitbaz/llm-wiki-eval/issues/80)).
+Your cost depends on the length of your Articles and the number of sources they link to. The estimate
+shown before a run is rough: for the sample it says $1.05, and the run cost $0.98. A Wiki with many
+Claims that its sources don't support [costs more](how-it-works.md#why-the-estimate-is-rough).
 
 Judging the sample took 6 minutes 45 seconds, about 12 seconds per Article, with 16 LLM calls at once. The
 default is 4 at once, which takes longer, and has no recorded run.
 
-**What you can do:** expect to pay about a third more than the estimate, or more, and
-[start with a few Articles](how-to/control-eval-cost.md).
+**What you can do:** [start with a few Articles](how-to/control-eval-cost.md), and compare their cost with
+the estimate.
 
 ## The evidence, and what each test can't show
 | Evidence | What it tests | What it can't show |
@@ -191,10 +191,6 @@ Each Wiki had one run with the current version, so part of any result is luck. T
 disagreeing sources and the Labeled Claims were proposed by an LLM and verified by a human.
 
 ## What comes next
-
-One issue is open for the limits above. [#80](https://github.com/amitbaz/llm-wiki-eval/issues/80) covers
-the low estimate and two weak spots in extracting Claims: a follow-up question can drop a good Claim, and
-"$5 million" can become "$5" unnoticed.
 
 These are known gaps, with no promise or date:
 
