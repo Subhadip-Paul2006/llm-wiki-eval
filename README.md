@@ -22,9 +22,13 @@ sources contradict or don't support. It never writes to the wiki.
 
 ## What it does well, and its limits
 
-**It finds 96–97% of the mistakes we plant in two test wikis, and shows the source text behind each
-finding about a claim.** Use it to find what needs a second look: read the evidence before you change an
-article, and don't take a clean report as proof that there are no mistakes.
+**Use the report to decide where to look, not as proof that a wiki is correct.** Read the source text
+behind each finding before you change an article.
+
+In three [recorded runs](docs/results/README.md) with Claude Haiku, the evaluator found **94–97% of
+the mistakes we planted**. It caught 152 of 159 on the sample and 156 of 161 on the held-out wiki
+(`4db6896`), then 150 of 159 on the sample after two extraction fixes (`1cc044a`). These numbers
+don't tell you how many real mistakes it will catch on your wiki.
 
 | Works well today | Known limits |
 | --- | --- |
@@ -34,8 +38,7 @@ article, and don't take a clean report as proof that there are no mistakes.
 | Gaps in the check: the report lists the articles and claims that it could not judge | It doesn't detect what an article leaves out, a skipped table row or a lost condition |
 | Cost: $0.03 to $0.04 per article in the test wikis, with the default model | Not tested: other languages, other models as judge, private wikis and large wikis |
 
-These numbers were recorded while release 0.2.0 was developed. [Recorded results](docs/results/README.md)
-describes each run.
+The table shows results recorded while release 0.2.0 was developed, before the two fixes.
 [Strengths and limits](docs/strengths-and-limits.md) has the evidence, and what to check by hand.
 
 <p align="center">
@@ -97,6 +100,7 @@ Each guide covers one task or topic:
 | --- | --- |
 | Try the tool on a sample wiki and learn to read its report | [Getting started](docs/getting-started.md) |
 | See what the tool does well, its limits, and what to check by hand | [Strengths and limits](docs/strengths-and-limits.md) |
+| Spot-check what the evaluator flagged and what it passed | [Check whether you can trust it on your Wiki](docs/how-to/check-your-wiki.md) |
 | See how well the evaluator does on the sample wiki, and the judge on real LLM mistakes | [Recorded results](docs/results/README.md) |
 | Limit what an `eval` costs, or resume one | [Control the cost of an eval](docs/how-to/control-eval-cost.md) |
 | Measure how many faults the evaluator catches | [Benchmark the evaluator](docs/how-to/benchmark.md) |

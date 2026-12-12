@@ -6,6 +6,12 @@ Changes that users of llm-wiki-eval will notice, newest first. The format follow
 
 ## Unreleased
 
+### Added
+
+- [Check whether you can trust it on your Wiki](docs/how-to/check-your-wiki.md) shows how to review
+  a random sample of Findings and Claims the evaluator passed
+  ([#92](https://github.com/amitbaz/llm-wiki-eval/issues/92)).
+
 ### Changed
 
 - **The cost estimate is no longer too low.** It expects more Claims per sentence, and counts the calls
