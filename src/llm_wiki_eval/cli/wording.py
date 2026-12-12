@@ -23,7 +23,7 @@ from llm_wiki_eval.bench import (
     describe_judge_score,
     percent,
 )
-from llm_wiki_eval.checks import COMPARATIVE_SHARE, Estimate
+from llm_wiki_eval.checks import COMPARATIVE_SHARE, NOT_FOUND_SHARE, Estimate
 from llm_wiki_eval.cli.providers import Models, duration_seconds
 from llm_wiki_eval.core import (
     ArticleResult,
@@ -126,8 +126,9 @@ def describe_estimate(estimate: Estimate, models: Models) -> str:
             f"{tokens(estimate.output_tokens)} output tokens)",
             f"  Cost:      {cost_text(estimate, models)}",
             f"  Duration:  {_expected_duration(estimate)}",
-            "  Not counted: for each Claim Not Found in its linked Raw Sources, up to "
-            f"{1 + TOP_SOURCES} more LLM calls plus one per linked Raw Source.",
+            f"  Assumed: {NOT_FOUND_SHARE:.0%} of the Claims are Not Found in their linked Raw "
+            f"Sources, each taking up to {1 + TOP_SOURCES} more LLM calls plus one per linked Raw "
+            "Source.",
             f"  Assumed: {COMPARATIVE_SHARE:.0%} of the Claims in an Article with two or more "
             "linked Raw Sources are Comparative Claims, each taking one LLM call with the whole "
             "text of all of them.",

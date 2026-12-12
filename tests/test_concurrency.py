@@ -429,12 +429,12 @@ def test_the_estimated_duration_allows_for_calls_made_at_once(
         )
         return capsys.readouterr().out.split("Duration:")[1].splitlines()[0].strip()
 
-    # 4 extractions of 50,000 tokens, their follow-ups of 10,000 and 1,760 Verdicts of 130 tokens,
-    # at 200 a second.
-    assert duration(1) == "about 1.0 hours"
-    assert duration(4) == "about 15 minutes, making up to 4 LLM calls at once"
-    # The longest extraction takes 251 s, and the Verdicts a sixteenth of 2,376 s.
-    assert duration(16) == "about 7 minutes, making up to 16 LLM calls at once"
+    # 4 extractions of 54,000 tokens, their follow-ups of 10,800, 2,400 Verdicts of 175 tokens and
+    # 168 reworded Claims of 100, at 200 a second.
+    assert duration(1) == "about 1.5 hours"
+    assert duration(4) == "about 22 minutes, making up to 4 LLM calls at once"
+    # The longest extraction takes 271 s, and the rest of the judging a sixteenth of 3,982 s.
+    assert duration(16) == "about 9 minutes, making up to 16 LLM calls at once"
 
 
 def test_embeddings_are_shared_by_claims_judged_at_once(

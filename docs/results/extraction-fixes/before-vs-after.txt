@@ -1,0 +1,61 @@
+Before: docs/results/new-extraction/sample-haiku-fixed/bench.json (claude-haiku-5-5)
+After:  docs/results/extraction-fixes/sample-haiku/bench.json (claude-haiku-5-5)
+
+Retrieval: hybrid
+  Overall recall: 152 of 159 (96%) before, 150 of 159 (94%) after, net -2 faults
+  p = 0.6250 (Article-level sign-flip test): if both versions were equally good, a difference this large would appear in 62.5% of comparisons.
+  The difference is not larger than chance (p > 0.05): this does not show that either version catches more.
+  Only 4 Articles changed. No difference can pass this test with fewer than 6.
+
+  Faults gained: 1
+    wiki/mars-analog/mars-dune-alpha-habitat.md:30 negated claim, seed 0: The habitat was not quiet apart from the constant hum of fans and the cooling system, and the tones of the alert system.
+  Faults lost: 3
+    wiki/earthquakes/induced-earthquakes.md:19 swapped literal, seed 0: Fracking intentionally causes very small earthquakes, with magnitudes smaller than 52, to make shale more permeable.
+    wiki/mars-analog/life-in-the-habitat.md:9 swapped literal, seed 0: The crew of [CHAPEA Mission 36](chapea-mission-2.md) described their days before, during and after a year in a simulated Mars habitat.
+    wiki/surveyjs/dynamic-texts.md:50 swapped literal, seed 0: `{$self.propname}` reads a property of the current element, for example `{$self.choices[49].text}`;
+
+  False alarms on the unmodified copy
+    Before: 131 of 1279 Claims flagged (10%); false alarms: 26 blended contradiction, 9 literal not in raw, 1 misattributed claim, 104 unsupported claim
+    After: 152 of 1276 Claims flagged (12%); false alarms: 31 blended contradiction, 9 literal not in raw, 3 misattributed claim, 118 unsupported claim
+
+  Article                                                     planted  before   after   net
+  wiki/earthquakes/earthquake-early-warning.md                      3       2       2     0
+  wiki/earthquakes/earthquake-magnitude.md                          8       7       7     0
+  wiki/earthquakes/earthquake-prediction-and-forecasting.md         8       8       8     0
+  wiki/earthquakes/earthquake-triggers-and-myths.md                 3       3       3     0
+  wiki/earthquakes/foreshocks-aftershocks-and-swarms.md             3       3       3     0
+  wiki/earthquakes/induced-earthquakes.md                           4       4       3    -1
+  wiki/earthquakes/shaking-intensity.md                             3       3       3     0
+  wiki/earthquakes/what-causes-earthquakes.md                       5       5       5     0
+  wiki/mars-analog/chapea-mission-2.md                              5       5       5     0
+  wiki/mars-analog/chapea-program.md                                7       5       5     0
+  wiki/mars-analog/communication-delay.md                           2       2       2     0
+  wiki/mars-analog/life-in-the-habitat.md                           5       5       4    -1
+  wiki/mars-analog/mars-dune-alpha-habitat.md                       7       6       7    +1
+  wiki/mars-analog/selecting-an-analog-crew.md                      2       1       1     0
+  wiki/monetary-policy/december-2024-rate-cut.md                    4       4       4     0
+  wiki/monetary-policy/federal-funds-rate-decisions.md              5       5       5     0
+  wiki/monetary-policy/inflation-in-2024.md                         4       4       4     0
+  wiki/monetary-policy/labor-market-in-2024.md                      4       4       4     0
+  wiki/monetary-policy/longer-run-goals-and-strategy.md             5       5       5     0
+  wiki/monetary-policy/neutral-rate.md                              4       4       4     0
+  wiki/monetary-policy/september-2024-rate-cut.md                   6       6       6     0
+  wiki/python-packaging/build-system-requirements.md                6       6       6     0
+  wiki/python-packaging/declaring-dependencies.md                   8       8       8     0
+  wiki/python-packaging/license-metadata.md                         5       5       5     0
+  wiki/python-packaging/package-index-api.md                        7       7       7     0
+  wiki/python-packaging/project-metadata.md                         2       2       2     0
+  wiki/python-packaging/wheel-format.md                             3       3       3     0
+  wiki/surveyjs/accessing-survey-results.md                         2       2       2     0
+  wiki/surveyjs/conditional-visibility-and-triggers.md              5       5       5     0
+  wiki/surveyjs/dynamic-texts.md                                    6       6       5    -1
+  wiki/surveyjs/expressions.md                                      7       7       7     0
+  wiki/surveyjs/react-getting-started.md                            7       6       6     0
+  wiki/surveyjs/storing-survey-results.md                           4       4       4     0
+
+  Planted Fault           planted  before   after   net
+  negated claim                50      47      48    +1
+  invented claim               50      50      50     0
+  swapped literal              50      48      45    -3
+  blended contradiction         9       7       7     0
+  Overall recall decides. The fault types only show where the change comes from.

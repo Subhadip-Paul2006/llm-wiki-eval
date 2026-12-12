@@ -1,6 +1,7 @@
 """`eval` shows an estimate and asks before it spends on LLM calls."""
 
 import json
+import lzma
 import os
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -15,7 +16,7 @@ from pydantic import BaseModel
 
 from llm_wiki_eval.checks import ArticleSelection, Estimate
 from llm_wiki_eval.cli import check, evaluate, main
-from llm_wiki_eval.cli.providers import PRICES, AnthropicLLM, cost_usd
+from llm_wiki_eval.cli.providers import PRICES, AnthropicLLM, Models, cost_usd
 from llm_wiki_eval.core import BrokenAnswerError, LLMCall, NotJudgedReason
 from llm_wiki_eval.judge import JUDGE_PROMPT_CHARS, Judge
 
@@ -64,7 +65,7 @@ def test_dry_run_shows_the_estimate_and_makes_no_llm_call(
     assert "Claims:    about 6" in out
     assert "Cost:      under $0.01" in out
     assert "Duration:  under a minute" in out
-    assert "Assumed: 15% of the Claims" in out
+    assert "Assumed: 5% of the Claims" in out
     assert "Dry run" in out
 
 
@@ -191,33 +192,59 @@ def test_estimate_counts_articles_claims_and_calls(make_wiki: MakeWiki, tmp_path
     estimate = estimate_of(wiki, tmp_path / "out", "wiki/alpha.md")
 
     assert estimate.articles == 1
-    # Four sentences or list items, about 1.1 Claims each, rounded up.
-    assert estimate.claims == 5
+    # Four sentences or list items, about 1.5 Claims each.
+    assert estimate.claims == 6
     # The extraction and its follow-up, then each Claim judged against the one linked Raw Source.
-    assert len(estimate.calls) == 2 + 5
+    # One Claim is Not Found and reworded, but there is nothing else to judge it against.
+    assert len(estimate.calls) == 2 + 6 + 1
     extraction, follow_up = estimate.extraction_calls
     assert follow_up.input_tokens > extraction.input_tokens
     assert 0 < follow_up.output_tokens < extraction.output_tokens / 2
-    assert estimate.input_tokens > 5 * JUDGE_PROMPT_CHARS // 4
+    assert estimate.input_tokens > 6 * JUDGE_PROMPT_CHARS // 4
 
 
 SAMPLE = Path(__file__).parent.parent / "sample"
 
 
-def test_estimate_is_close_to_the_recorded_run_of_the_sample(tmp_path: Path) -> None:
-    """The run of 2026-12-12 in docs/results, from before prompts were cached and when the sample
-    had only its SurveyJS Articles."""
-    claims, llm_calls, input_tokens, output_tokens = 214, 414, 1_716_412, 73_746
+RECORDED = SAMPLE.parent / "docs/results/new-extraction"
 
-    estimate = estimate_of(SAMPLE, tmp_path / "out", "wiki/surveyjs/*")
+
+def recorded_usage(run: str) -> dict[str, Any]:
+    with lzma.open(RECORDED / run / "clean-findings.json.xz", "rt", encoding="utf-8") as file:
+        return json.load(file)["usage"]
+
+
+def test_estimate_is_close_to_the_recorded_run_of_the_sample(tmp_path: Path) -> None:
+    usage = recorded_usage("sample-haiku-fixed")
+
+    estimate = estimate_of(SAMPLE, tmp_path / "out")
 
     for expected, measured in (
-        (estimate.claims, claims),
-        (len(estimate.calls), llm_calls),
-        (estimate.input_tokens, input_tokens),
-        (estimate.output_tokens, output_tokens),
+        (estimate.claims, usage["claims"]),
+        (len(estimate.calls), usage["llm_calls"]),
+        (estimate.input_tokens, usage["input_tokens"]),
     ):
         assert measured <= expected <= 1.25 * measured
+    # Thinking is not expected, and Haiku did some.
+    assert 0.85 * usage["output_tokens"] <= estimate.output_tokens <= usage["output_tokens"]
+
+
+@pytest.mark.parametrize(
+    ("run", "extraction_model", "most"),
+    # Sonnet extracts fewer Claims, so the estimate errs higher for it.
+    [("sample-haiku-fixed", "claude-haiku-5-5", 1.25), ("sample-sonnet", "claude-sonnet-5-5", 1.5)],
+)
+def test_the_estimated_cost_is_not_below_the_recorded_one(
+    tmp_path: Path, run: str, extraction_model: str, most: float
+) -> None:
+    measured = recorded_usage(run)["cost_usd"]
+    models = Models(judge="claude-haiku-5-5", extraction=extraction_model)
+
+    estimate = estimate_of(SAMPLE, tmp_path / "out")
+
+    expected = models.cost_usd(extraction=estimate.extraction_calls, judging=estimate.judging_calls)
+    assert expected is not None
+    assert measured <= expected <= most * measured
 
 
 def test_estimate_expects_claims_to_find_whole_raw_sources_in_the_cache(
@@ -227,13 +254,15 @@ def test_estimate_expects_claims_to_find_whole_raw_sources_in_the_cache(
     links = "[w](../raw/here.md); [v](../raw/there.md)"
     wiki = make_wiki(
         {
-            "wiki/alpha.md": f"# Alpha\n\n> Raw: {links}\n\n{'Widgets are blue. ' * 10}\n",
+            "wiki/alpha.md": f"# Alpha\n\n> Raw: {links}\n\n{'Widgets are blue. ' * 20}\n",
             "raw/here.md": short,
             "raw/there.md": short,
         }
     )
 
-    judging = estimate_of(wiki, tmp_path / "out").judging_calls
+    calls = estimate_of(wiki, tmp_path / "out").judging_calls
+
+    judging = [call for call in calls if call.input_tokens > len(short) // 4]
 
     written = [call for call in judging if call.cache_write_tokens]
     assert len(written) == 3, "each Raw Source alone, and both together for Comparative Claims"
@@ -260,12 +289,13 @@ def test_estimate_expects_some_claims_to_compare_two_linked_raw_sources(
 
     estimate = estimate_of(wiki, tmp_path / "out")
 
-    assert estimate.claims == 22
-    # The extraction and its follow-up, 15% of the Claims (rounded up) judged once against both Raw
-    # Sources, and the other 18 judged against each.
-    assert len(estimate.calls) == 2 + 4 + 18 * 2
+    assert estimate.claims == 30
+    # The extraction and its follow-up, 5% of the Claims (rounded up) judged once against both Raw
+    # Sources, and the other 28 judged against each. 7% of those (rounded up) are reworded and
+    # judged against each again.
+    assert len(estimate.calls) == 2 + 2 + 28 * 2 + 2 * (1 + 2)
     both_whole = 2 * len(LONG_RAW) // 4
-    assert sum(call.input_tokens > both_whole for call in estimate.calls) == 4
+    assert sum(call.input_tokens > both_whole for call in estimate.calls) == 2
 
 
 def test_estimate_expects_no_comparison_with_one_linked_raw_source(
@@ -275,8 +305,24 @@ def test_estimate_expects_no_comparison_with_one_linked_raw_source(
 
     estimate = estimate_of(wiki, tmp_path / "out")
 
-    assert len(estimate.calls) == 2 + 3
+    # The last two reword a Claim that is Not Found and judge it again.
+    assert len(estimate.calls) == 2 + 3 + 2
     assert all(call.input_tokens < len(LONG_RAW) // 4 for call in estimate.calls)
+
+
+def test_estimate_expects_a_claim_not_found_to_be_judged_against_three_other_raw_sources(
+    make_wiki: MakeWiki, tmp_path: Path
+) -> None:
+    others = {f"raw/other{n}.md": RAW for n in range(5)}
+    article = LINKED.format(title="Alpha")
+
+    estimate = estimate_of(
+        make_wiki({"wiki/alpha.md": article, "raw/here.md": RAW, **others}), tmp_path / "out"
+    )
+
+    # The extraction and its follow-up, 3 Claims judged against the linked Raw Source, and one of
+    # them reworded. The linked one is short, so it was judged whole and is not judged again.
+    assert len(estimate.calls) == 2 + 3 + 1 + 3
 
 
 def test_judge_prompt_size_is_on_record() -> None:
@@ -406,7 +452,7 @@ def test_prints_the_actual_values_beside_the_estimate(
     actual = capsys.readouterr().out.split("Actual")[1]
     assert "Articles:  2 (estimated 2)" in actual
     assert "Claims:    1 (estimated about 6)" in actual
-    assert "LLM calls: 3 (estimated about 10)" in actual
+    assert "LLM calls: 3 (estimated about 12)" in actual
     assert "Cost:      $0.0001 (estimated under $0.01)" in actual
     assert "Duration:  " in actual
 

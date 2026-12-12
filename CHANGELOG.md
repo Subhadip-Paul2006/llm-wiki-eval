@@ -6,6 +6,20 @@ Changes that users of llm-wiki-eval will notice, newest first. The format follow
 
 ## Unreleased
 
+### Changed
+
+- **The cost estimate is no longer too low.** It expects more Claims per sentence, and counts the calls
+  that give a Claim that is Not Found a second chance. For the sample it says $1.05, and the recorded run
+  cost $0.98. Before, it said $0.73. When Claude Sonnet extracts the Claims it is about 40% too high
+  ([#80](https://github.com/amitbaz/llm-wiki-eval/issues/80)).
+
+### Fixed
+
+- `eval` no longer drops a good Claim when its second question about a sentence brings back one detail but
+  loses another ([#80](https://github.com/amitbaz/llm-wiki-eval/issues/80)).
+- `eval` notices when a number loses its scale, such as "$5 million" or "$5M" that becomes "$5" in the Claim
+  ([#80](https://github.com/amitbaz/llm-wiki-eval/issues/80)).
+
 ## 0.2.0 - 2026-12-12
 
 `eval` now accounts for every sentence of an Article, says what it could not judge, and makes several
