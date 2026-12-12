@@ -1,16 +1,16 @@
 # Strengths and limits
 
 This page shows what `llm-wiki-eval` does well, where its limits are, and what to check by hand. The
-numbers come from the [recorded results](results/README.md), which have the details. They were
-recorded while release 0.2.0 was developed. In that release the tool
+numbers come from the [recorded results](results/README.md). Unless noted, they were recorded while
+release 0.2.0 was developed. In that release the tool
 [accounts for every sentence](how-it-works.md#every-sentence-is-accounted-for). "The version before" on
 this page is an unreleased commit without that, not release 0.1.0.
 
 ## In short
 
-**It finds 96–97% of the mistakes we plant in two test Wikis, and shows the source text behind each
-Finding about a Claim.** Use it to find what needs a second look: read the evidence before you change an
-Article, and don't take a clean report as proof that there are no mistakes.
+**The report shows you where to look. It doesn't prove that a Wiki is correct.** In three runs with
+Claude Haiku on two test Wikis, the evaluator found **94–97% of the Planted Faults**. To see what that
+means for you, [check a sample of Findings and Claims it passed](how-to/check-your-wiki.md).
 
 The tool reads each Article, a page that an LLM wrote, and compares it with the Raw Sources that the
 Article links to: the original documents. It splits the Article into Claims, single factual statements.
@@ -42,6 +42,7 @@ For this tool, recall has been measured on mistakes we planted. Its true precisi
 ### Finding planted mistakes
 
 We put known mistakes, called Planted Faults, in copies of two Wikis and counted how many the tool found.
+The first five rows show the [two Haiku runs at `4db6896`](results/README.md#the-new-extraction).
 
 | | Sample | Held-out Wiki |
 | --- | --- | --- |
@@ -52,10 +53,14 @@ We put known mistakes, called Planted Faults, in copies of two Wikis and counted
 | A statement on which the sources disagree was added | 7 of 9 | 9 of 11 |
 | All Planted Faults, in the version before | 133 and 136 of 159 (84% and 86%) | 141 of 161 (88%) |
 
-The gain over the version before is larger than chance on both Wikis. **Expect less than 96% on your
-Wiki**: planted mistakes are probably easier to find than the ones an LLM makes while writing. Ours
-include no swapped names, no reversed relations such as "A sued B" for "B sued A", and no dropped
-conditions.
+The gain over the version before is larger than chance on both Wikis. After
+[two extraction fixes](results/README.md#two-fixes-to-the-extraction) (`1cc044a`), a repeat on the
+sample caught **150 of 159 (94%)**. The difference from 152 could be chance. There was no repeat on
+the Held-out Wiki.
+
+**Don't assume the same recall on your Wiki.** Planted mistakes are probably easier to find than
+the ones an LLM makes while writing. Ours include no swapped names, no reversed relations such as
+"A sued B" for "B sued A", and no dropped conditions.
 
 ### Judging real LLM mistakes in other texts
 
@@ -187,8 +192,8 @@ the estimate.
 | **Labeled Claims**: 41 Claims whose right answer a human verified | The judge alone, on Wiki text | How well it catches real mistakes: only 4 of the 41 are unsupported. It caught all 4 |
 | **[RAGTruth](../ragtruth/README.md)**: 200 sentences | The judge alone, on real LLM mistakes | How it does on a Wiki: these are news and web texts, without versions, code or links to sources |
 
-Each Wiki had one run with the current version, so part of any result is luck. The statements about
-disagreeing sources and the Labeled Claims were proposed by an LLM and verified by a human.
+Each Wiki had one Haiku run at `4db6896`, and only the sample was run again at `1cc044a`. An LLM
+proposed the statements about disagreeing sources and the Labeled Claims. A human verified them.
 
 ## What comes next
 
