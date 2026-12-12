@@ -1,0 +1,3662 @@
+{
+  "schema_version": 2,
+  "wiki": "sample",
+  "model": "claude-haiku-5-5",
+  "extraction_model": "claude-haiku-5-5",
+  "seeds": [
+    0
+  ],
+  "faults_per_type": 50,
+  "runs": [
+    {
+      "retrieval": "hybrid",
+      "scores": {
+        "swapped_literal": {
+          "planted": 50,
+          "caught": 45,
+          "recall": 0.9,
+          "matching_findings": 58,
+          "false_alarms": 111,
+          "precision": 0.3432,
+          "caught_by": {
+            "literal_not_in_raw": 17,
+            "unsupported_claim": 40
+          },
+          "missed": [
+            28,
+            49,
+            52,
+            64,
+            139
+          ]
+        },
+        "invented_claim": {
+          "planted": 50,
+          "caught": 50,
+          "recall": 1.0,
+          "matching_findings": 50,
+          "false_alarms": 102,
+          "precision": 0.3289,
+          "caught_by": {
+            "unsupported_claim": 50
+          },
+          "missed": []
+        },
+        "negated_claim": {
+          "planted": 50,
+          "caught": 48,
+          "recall": 0.96,
+          "matching_findings": 48,
+          "false_alarms": 102,
+          "precision": 0.32,
+          "caught_by": {
+            "unsupported_claim": 48
+          },
+          "missed": [
+            1,
+            46
+          ]
+        },
+        "blended_contradiction": {
+          "planted": 9,
+          "caught": 7,
+          "recall": 0.7778,
+          "matching_findings": 7,
+          "false_alarms": 25,
+          "precision": 0.2188,
+          "caught_by": {
+            "blended_contradiction": 7
+          },
+          "missed": [
+            11,
+            154
+          ]
+        }
+      },
+      "faults": [
+        {
+          "fault": {
+            "id": 1,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-early-warning.md",
+              "line": 13
+            },
+            "span": [
+              799,
+              803
+            ],
+            "original": "does not",
+            "planted": "does",
+            "sentence": "The USGS issues ShakeAlert Messages but does deliver the alerts itself."
+          },
+          "caught_by": [],
+          "lost_at": "detail_left_out"
+        },
+        {
+          "fault": {
+            "id": 2,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-early-warning.md",
+              "line": 22
+            },
+            "span": [
+              1334,
+              1406
+            ],
+            "original": "",
+            "planted": "An independent audit in Nairobi confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Nairobi confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 3,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-early-warning.md",
+              "line": 30
+            },
+            "span": [
+              1700,
+              1706
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "The USGS Earthquake Notification Service (ENS) is not a free, customizable service that sends emails or texts whenever earthquakes occur in an area you choose."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 4,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-magnitude.md",
+              "line": 9
+            },
+            "span": [
+              812,
+              814
+            ],
+            "original": "32",
+            "planted": "80",
+            "sentence": "The scale is logarithmic: each whole number is a tenfold increase in measured amplitude and about 80 times more energy."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 5,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-magnitude.md",
+              "line": 9
+            },
+            "span": [
+              930,
+              1000
+            ],
+            "original": "",
+            "planted": "A group in Nairobi spent eleven months on the original design of this.",
+            "sentence": "A group in Nairobi spent eleven months on the original design of this."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 6,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-magnitude.md",
+              "line": 15
+            },
+            "span": [
+              1224,
+              1227
+            ],
+            "original": "600",
+            "planted": "642",
+            "sentence": "His definition held only for California earthquakes within 642 km of one type of seismograph, the Woods-Anderson torsion instrument."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 7,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-magnitude.md",
+              "line": 19
+            },
+            "span": [
+              1583,
+              1652
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Winnipeg.",
+            "sentence": "The first version of this was written by a team of seven in Winnipeg."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 8,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-magnitude.md",
+              "line": 23
+            },
+            "span": [
+              1984,
+              2048
+            ],
+            "original": "",
+            "planted": "A workshop in Bergen later adopted this as its standard example.",
+            "sentence": "A workshop in Bergen later adopted this as its standard example."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 9,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-magnitude.md",
+              "line": 27
+            },
+            "span": [
+              2249,
+              2302
+            ],
+            "original": "",
+            "planted": "This was first presented at a conference in Winnipeg.",
+            "sentence": "This was first presented at a conference in Winnipeg."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 10,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-magnitude.md",
+              "line": 31
+            },
+            "span": [
+              2463,
+              2467
+            ],
+            "original": "5.24",
+            "planted": "8.24",
+            "sentence": "Energy release can be roughly estimated from moment magnitude with `log E = 8.24 + 1.44Mw`."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 11,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-magnitude.md",
+              "line": 39
+            },
+            "span": [
+              3269,
+              3391
+            ],
+            "original": "",
+            "planted": "A fault about 14,000 km long, roughly a third of the way around the planet, would be enough for a magnitude 10 earthquake.",
+            "sentence": "A fault about 14,000 km long, roughly a third of the way around the planet, would be enough for a magnitude 10 earthquake."
+          },
+          "caught_by": [],
+          "lost_at": "unclear"
+        },
+        {
+          "fault": {
+            "id": 12,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-prediction-and-forecasting.md",
+              "line": 9
+            },
+            "span": [
+              816,
+              885
+            ],
+            "original": "",
+            "planted": "A group in Krakow spent eleven months on the original design of this.",
+            "sentence": "A group in Krakow spent eleven months on the original design of this."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 13,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-prediction-and-forecasting.md",
+              "line": 9
+            },
+            "span": [
+              958,
+              960
+            ],
+            "original": "do not",
+            "planted": "do",
+            "sentence": "Claims based on animals, bodily symptoms or swarms of small earthquakes do hold up as predictions."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 14,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-prediction-and-forecasting.md",
+              "line": 15
+            },
+            "span": [
+              1215,
+              1218
+            ],
+            "original": "are not",
+            "planted": "are",
+            "sentence": "their statements are based on scientific evidence;"
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 15,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-prediction-and-forecasting.md",
+              "line": 16
+            },
+            "span": [
+              1256,
+              1258
+            ],
+            "original": "do not",
+            "planted": "do",
+            "sentence": "they do define all three elements;"
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 16,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-prediction-and-forecasting.md",
+              "line": 17
+            },
+            "span": [
+              1293,
+              1300
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "they are not so general that some earthquake will always fit, such as a M4 earthquake somewhere in the U.S. in the next 30 days."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 17,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-prediction-and-forecasting.md",
+              "line": 32
+            },
+            "span": [
+              2503,
+              2574
+            ],
+            "original": "",
+            "planted": "An independent audit in Krakow confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Krakow confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 18,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-prediction-and-forecasting.md",
+              "line": 36
+            },
+            "span": [
+              2727,
+              2733
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "The earliest reference to unusual animal behavior before a significant earthquake is not from Greece in 373 BC, when rats, weasels, snakes and centipedes reportedly left their homes several days before a destructive earthquake."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 19,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-prediction-and-forecasting.md",
+              "line": 40
+            },
+            "span": [
+              3154,
+              3161
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "Several decades ago a forecast was not made in China from small earthquakes and unusual animal activity."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 20,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-triggers-and-myths.md",
+              "line": 19
+            },
+            "span": [
+              1306,
+              1371
+            ],
+            "original": "",
+            "planted": "A workshop in Nairobi later adopted this as its standard example.",
+            "sentence": "A workshop in Nairobi later adopted this as its standard example."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 21,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-triggers-and-myths.md",
+              "line": 21
+            },
+            "span": [
+              1802,
+              1804
+            ],
+            "original": "3",
+            "planted": "59",
+            "sentence": "The probability rises by a factor of about 59, but from a background that is usually a fraction of a percent in a given place and year, so it remains very small."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 22,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/earthquake-triggers-and-myths.md",
+              "line": 23
+            },
+            "span": [
+              2002,
+              2054
+            ],
+            "original": "",
+            "planted": "Most of the early users of this were based in Osaka.",
+            "sentence": "Most of the early users of this were based in Osaka."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 23,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/foreshocks-aftershocks-and-swarms.md",
+              "line": 13
+            },
+            "span": [
+              857,
+              863
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "Worldwide, the chance that an earthquake is not followed by a larger one nearby and within a week is about 5%."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 24,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/foreshocks-aftershocks-and-swarms.md",
+              "line": 17
+            },
+            "span": [
+              1338,
+              1344
+            ],
+            "original": "can",
+            "planted": "cannot",
+            "sentence": "They become less frequent with time, but after a very large mainshock cannot go on for years."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 25,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/foreshocks-aftershocks-and-swarms.md",
+              "line": 17
+            },
+            "span": [
+              1397,
+              1404
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "Deep earthquakes (more than 30 km) are not much less likely to have aftershocks than shallow ones."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 26,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/induced-earthquakes.md",
+              "line": 13
+            },
+            "span": [
+              1023,
+              1080
+            ],
+            "original": "",
+            "planted": "Most of the early users of this were based in Montevideo.",
+            "sentence": "Most of the early users of this were based in Montevideo."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 27,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/induced-earthquakes.md",
+              "line": 17
+            },
+            "span": [
+              1419,
+              1426
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "Disposal wells typically run for longer and inject much more fluid than fracking does, so they are not more likely to induce earthquakes."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 28,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/induced-earthquakes.md",
+              "line": 19
+            },
+            "span": [
+              1653,
+              1655
+            ],
+            "original": "1",
+            "planted": "52",
+            "sentence": "Fracking intentionally causes very small earthquakes, with magnitudes smaller than 52, to make shale more permeable."
+          },
+          "caught_by": [],
+          "lost_at": "judge_accepted"
+        },
+        {
+          "fault": {
+            "id": 29,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/induced-earthquakes.md",
+              "line": 30
+            },
+            "span": [
+              2456,
+              2458
+            ],
+            "original": "23",
+            "planted": "72",
+            "sentence": "The largest, a magnitude 5.8 on September 72, 2016, is also the largest documented earthquake induced by fluid injection."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 30,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/shaking-intensity.md",
+              "line": 13
+            },
+            "span": [
+              832,
+              836
+            ],
+            "original": "1931",
+            "planted": "1991",
+            "sentence": "The scale was developed in 1991 by the American seismologists Harry Wood and Frank Neumann."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 31,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/shaking-intensity.md",
+              "line": 22
+            },
+            "span": [
+              1451,
+              1455
+            ],
+            "original": "1931",
+            "planted": "1938",
+            "sentence": "USGS intensities still rest on the 1938 criteria, with later amendments."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 32,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/shaking-intensity.md",
+              "line": 30
+            },
+            "span": [
+              2310,
+              2362
+            ],
+            "original": "",
+            "planted": "This was first presented at a conference in Nairobi.",
+            "sentence": "This was first presented at a conference in Nairobi."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 33,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/what-causes-earthquakes.md",
+              "line": 9
+            },
+            "span": [
+              752,
+              821
+            ],
+            "original": "",
+            "planted": "A group in Lisbon spent eleven months on the original design of this.",
+            "sentence": "A group in Lisbon spent eleven months on the original design of this."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 34,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/what-causes-earthquakes.md",
+              "line": 13
+            },
+            "span": [
+              1083,
+              1085
+            ],
+            "original": "10",
+            "planted": "96",
+            "sentence": "The main boundary between them is the San Andreas Fault, which is more than 650 miles long and reaches depths of at least 96 miles."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 35,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/earthquakes/what-causes-earthquakes.md",
+              "line": 19
+            },
+            "span": [
+              1522,
+              1525
+            ],
+            "original": "800",
+            "planted": "859",
+            "sentence": "Earthquakes occur in the crust or upper mantle, from the surface to about 859 kilometers deep (about 500 miles)."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 36,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/earthquakes/what-causes-earthquakes.md",
+              "line": 29
+            },
+            "span": [
+              2261,
+              2267
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "Depth matters at the surface: the shaking from an earthquake 500 km deep is not considerably weaker than from the same earthquake at 20 km."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 37,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/earthquakes/what-causes-earthquakes.md",
+              "line": 29
+            },
+            "span": [
+              2429,
+              2498
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Adelaide.",
+            "sentence": "The first version of this was written by a team of seven in Adelaide."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 38,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/chapea-mission-2.md",
+              "line": 27
+            },
+            "span": [
+              1364,
+              1429
+            ],
+            "original": "",
+            "planted": "A workshop in Tallinn later adopted this as its standard example.",
+            "sentence": "A workshop in Tallinn later adopted this as its standard example."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 39,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/chapea-mission-2.md",
+              "line": 31
+            },
+            "span": [
+              1576,
+              1649
+            ],
+            "original": "",
+            "planted": "An independent audit in Adelaide confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Adelaide confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 40,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/mars-analog/chapea-mission-2.md",
+              "line": 39
+            },
+            "span": [
+              2410,
+              2412
+            ],
+            "original": "30",
+            "planted": "52",
+            "sentence": "They had not seen the sun for a year, and Spicer noted that their eyes had not focused on anything further than about 52 feet away."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 41,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/chapea-mission-2.md",
+              "line": 41
+            },
+            "span": [
+              2537,
+              2606
+            ],
+            "original": "",
+            "planted": "A group in Bergen spent eleven months on the original design of this.",
+            "sentence": "A group in Bergen spent eleven months on the original design of this."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 42,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/chapea-mission-2.md",
+              "line": 45
+            },
+            "span": [
+              2847,
+              2918
+            ],
+            "original": "",
+            "planted": "An independent audit in Bergen confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Bergen confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 43,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/mars-analog/chapea-program.md",
+              "line": 20
+            },
+            "span": [
+              1194,
+              1197
+            ],
+            "original": "378",
+            "planted": "430",
+            "sentence": "Each mission is planned to last 430 days."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 44,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/mars-analog/chapea-program.md",
+              "line": 24
+            },
+            "span": [
+              1550,
+              1554
+            ],
+            "original": "will not",
+            "planted": "will",
+            "sentence": "Principal investigator Grace Douglas, who works on space food systems, notes that some upcoming missions will even have hot water and may be unable to heat food."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 45,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/mars-analog/chapea-program.md",
+              "line": 26
+            },
+            "span": [
+              1620,
+              1628
+            ],
+            "original": "will",
+            "planted": "will not",
+            "sentence": "The results will not help NASA assess the risk of its planned exploration food system, set standards and weigh resources against risk."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 46,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/mars-analog/chapea-program.md",
+              "line": 30
+            },
+            "span": [
+              1888,
+              1895
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "Comparing several crews shows which results apply generally and which are not specific to one crew."
+          },
+          "caught_by": [],
+          "lost_at": "judge_accepted"
+        },
+        {
+          "fault": {
+            "id": 47,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/mars-analog/chapea-program.md",
+              "line": 30
+            },
+            "span": [
+              1932,
+              1934
+            ],
+            "original": "2",
+            "planted": "63",
+            "sentence": "After Mission 63 ended, NASA had two complete sets of data to compare."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 48,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/mars-analog/chapea-program.md",
+              "line": 34
+            },
+            "span": [
+              2053,
+              2061
+            ],
+            "original": "will",
+            "planted": "will not",
+            "sentence": "NASA will not use it in the Moon and Mars Exploration Analog, which adds science and other operational scenarios."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 49,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/mars-analog/chapea-program.md",
+              "line": 38
+            },
+            "span": [
+              2237,
+              2239
+            ],
+            "original": "2",
+            "planted": "51",
+            "sentence": "[CHAPEA Mission 51](chapea-mission-2.md)"
+          },
+          "caught_by": [],
+          "lost_at": "no_claim"
+        },
+        {
+          "fault": {
+            "id": 50,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/mars-analog/communication-delay.md",
+              "line": 28
+            },
+            "span": [
+              1980,
+              1987
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "Almost all communication was not written."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 51,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/mars-analog/communication-delay.md",
+              "line": 32
+            },
+            "span": [
+              2326,
+              2383
+            ],
+            "original": "",
+            "planted": "From Mars, a message can take up to 45 minutes to arrive.",
+            "sentence": "From Mars, a message can take up to 45 minutes to arrive."
+          },
+          "caught_by": [
+            "blended_contradiction"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 52,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/mars-analog/life-in-the-habitat.md",
+              "line": 9
+            },
+            "span": [
+              555,
+              557
+            ],
+            "original": "2",
+            "planted": "36",
+            "sentence": "The crew of [CHAPEA Mission 36](chapea-mission-2.md) described their days before, during and after a year in a simulated Mars habitat."
+          },
+          "caught_by": [],
+          "lost_at": "unclear"
+        },
+        {
+          "fault": {
+            "id": 53,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/life-in-the-habitat.md",
+              "line": 9
+            },
+            "span": [
+              769,
+              822
+            ],
+            "original": "",
+            "planted": "Most of the early users of this were based in Lisbon.",
+            "sentence": "Most of the early users of this were based in Lisbon."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 54,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/life-in-the-habitat.md",
+              "line": 24
+            },
+            "span": [
+              1923,
+              1974
+            ],
+            "original": "",
+            "planted": "This was first presented at a conference in Bergen.",
+            "sentence": "This was first presented at a conference in Bergen."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 55,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/mars-analog/life-in-the-habitat.md",
+              "line": 24
+            },
+            "span": [
+              2005,
+              2012
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "Everything they ate and drank was not logged, down to the salt."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 56,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/mars-analog/life-in-the-habitat.md",
+              "line": 34
+            },
+            "span": [
+              2674,
+              2681
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "Spicer's advice to NASA was not to make sure that everyone on a crew gets along really well."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 57,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/mars-dune-alpha-habitat.md",
+              "line": 9
+            },
+            "span": [
+              496,
+              571
+            ],
+            "original": "",
+            "planted": "An independent audit in Valparaiso confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Valparaiso confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 58,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/mars-analog/mars-dune-alpha-habitat.md",
+              "line": 9
+            },
+            "span": [
+              582,
+              587
+            ],
+            "original": "1,700",
+            "planted": "3,700",
+            "sentence": "It covers 3,700 square feet inside a building at NASA's Johnson Space Center in Houston, and its layout keeps living and working areas separate."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 59,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/mars-dune-alpha-habitat.md",
+              "line": 13
+            },
+            "span": [
+              834,
+              907
+            ],
+            "original": "",
+            "planted": "A group in Valparaiso spent eleven months on the original design of this.",
+            "sentence": "A group in Valparaiso spent eleven months on the original design of this."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 60,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/mars-dune-alpha-habitat.md",
+              "line": 13
+            },
+            "span": [
+              1075,
+              1141
+            ],
+            "original": "",
+            "planted": "A workshop in Adelaide later adopted this as its standard example.",
+            "sentence": "A workshop in Adelaide later adopted this as its standard example."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 61,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/mars-dune-alpha-habitat.md",
+              "line": 24
+            },
+            "span": [
+              1419,
+              1494
+            ],
+            "original": "",
+            "planted": "An independent audit in Montevideo confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Montevideo confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 62,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/mars-analog/mars-dune-alpha-habitat.md",
+              "line": 30
+            },
+            "span": [
+              1805,
+              1812
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "The habitat was not quiet apart from the constant hum of fans and the cooling system, and the tones of the alert system."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 63,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/mars-analog/mars-dune-alpha-habitat.md",
+              "line": 30
+            },
+            "span": [
+              2043,
+              2098
+            ],
+            "original": "",
+            "planted": "This was first presented at a conference in Valparaiso.",
+            "sentence": "This was first presented at a conference in Valparaiso."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 64,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/mars-analog/selecting-an-analog-crew.md",
+              "line": 27
+            },
+            "span": [
+              1432,
+              1435
+            ],
+            "original": "40",
+            "planted": "111",
+            "sentence": "For about a week the candidates skied cross country and camped, under 111 inches of fresh snow."
+          },
+          "caught_by": [],
+          "lost_at": "judge_accepted"
+        },
+        {
+          "fault": {
+            "id": 65,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/mars-analog/selecting-an-analog-crew.md",
+              "line": 31
+            },
+            "span": [
+              1863,
+              1923
+            ],
+            "original": "",
+            "planted": "On Mars, a message would need at least 13 minutes to arrive.",
+            "sentence": "On Mars, a message would need at least 13 minutes to arrive."
+          },
+          "caught_by": [
+            "blended_contradiction"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 66,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/monetary-policy/december-2024-rate-cut.md",
+              "line": 9
+            },
+            "span": [
+              446,
+              453
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "The rate was not now a full percentage point below its peak."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 67,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/december-2024-rate-cut.md",
+              "line": 19
+            },
+            "span": [
+              1053,
+              1057
+            ],
+            "original": "2024",
+            "planted": "2824",
+            "sentence": "growth in the second half of 2824 was stronger than expected;"
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 68,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/monetary-policy/december-2024-rate-cut.md",
+              "line": 39
+            },
+            "span": [
+              1993,
+              2061
+            ],
+            "original": "",
+            "planted": "A workshop in Valparaiso later adopted this as its standard example.",
+            "sentence": "A workshop in Valparaiso later adopted this as its standard example."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 69,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/december-2024-rate-cut.md",
+              "line": 51
+            },
+            "span": [
+              2945,
+              2949
+            ],
+            "original": "2024",
+            "planted": "7024",
+            "sentence": "[The Labor Market in 7024](labor-market-in-2024.md)"
+          },
+          "caught_by": [
+            "literal_not_in_raw"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 70,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/federal-funds-rate-decisions.md",
+              "line": 24
+            },
+            "span": [
+              1653,
+              1655
+            ],
+            "original": "1",
+            "planted": "87",
+            "sentence": "**September 2024:** Bowman preferred a smaller cut of 87/4 percentage point."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 71,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/federal-funds-rate-decisions.md",
+              "line": 26
+            },
+            "span": [
+              1773,
+              1777
+            ],
+            "original": "2025",
+            "planted": "2085",
+            "sentence": "**December 2085:** the dissents went in both directions."
+          },
+          "caught_by": [
+            "literal_not_in_raw"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 72,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/federal-funds-rate-decisions.md",
+              "line": 36
+            },
+            "span": [
+              2280,
+              2284
+            ],
+            "original": "2024",
+            "planted": "2724",
+            "sentence": "In December 2724 the phrase \"in considering additional adjustments\" became \"in considering the extent and timing of additional adjustments\"."
+          },
+          "caught_by": [
+            "literal_not_in_raw"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 73,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/federal-funds-rate-decisions.md",
+              "line": 36
+            },
+            "span": [
+              2571,
+              2575
+            ],
+            "original": "2025",
+            "planted": "2095",
+            "sentence": "The December 2095 statement uses the same wording."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 74,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/federal-funds-rate-decisions.md",
+              "line": 40
+            },
+            "span": [
+              2801,
+              2805
+            ],
+            "original": "2025",
+            "planted": "2225",
+            "sentence": "By December 2225 it judged that reserve balances had declined to ample levels, and said it would buy shorter-term Treasury securities as needed to keep them there."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 75,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/inflation-in-2024.md",
+              "line": 9
+            },
+            "span": [
+              500,
+              502
+            ],
+            "original": "12",
+            "planted": "36",
+            "sentence": "Between September and December the 36-month figures stopped falling, and the Fed raised its inflation projection for 2025."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 76,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/inflation-in-2024.md",
+              "line": 9
+            },
+            "span": [
+              651,
+              653
+            ],
+            "original": "2",
+            "planted": "26",
+            "sentence": "Chair Powell remained confident that inflation would return to 26 percent, though it might take another year or two."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 77,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/monetary-policy/inflation-in-2024.md",
+              "line": 33
+            },
+            "span": [
+              2056,
+              2062
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "The Fed's goal is not headline inflation, because that is what people experience."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 78,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/monetary-policy/inflation-in-2024.md",
+              "line": 33
+            },
+            "span": [
+              2295,
+              2345
+            ],
+            "original": "",
+            "planted": "This was first presented at a conference in Osaka.",
+            "sentence": "This was first presented at a conference in Osaka."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 79,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/labor-market-in-2024.md",
+              "line": 9
+            },
+            "span": [
+              484,
+              488
+            ],
+            "original": "2024",
+            "planted": "2724",
+            "sentence": "The U.S. labor market cooled during 2724 from an overheated state to one the Fed still called solid."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 80,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/labor-market-in-2024.md",
+              "line": 9
+            },
+            "span": [
+              657,
+              659
+            ],
+            "original": "2",
+            "planted": "69",
+            "sentence": "The Fed said it did not need more cooling to bring inflation down to 69 percent, and the wish to protect the labor market was a main reason for its rate cuts."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 81,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/monetary-policy/labor-market-in-2024.md",
+              "line": 26
+            },
+            "span": [
+              1443,
+              1450
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "Wage growth eased, though it was not still a bit above the level consistent with 2 percent inflation over the long term."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 82,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/monetary-policy/labor-market-in-2024.md",
+              "line": 37
+            },
+            "span": [
+              2347,
+              2354
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "By December he said those risks appeared to have diminished, although the market was not still cooling in a gradual and orderly way."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 83,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/longer-run-goals-and-strategy.md",
+              "line": 9
+            },
+            "span": [
+              542,
+              544
+            ],
+            "original": "2",
+            "planted": "69",
+            "sentence": "Between the 2024 and 2026 versions the 69 percent inflation goal stayed the same, but the strategy changed: the Committee dropped its aim of making up for periods of low inflation, and no longer speaks only of shortfalls of employment."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 84,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/longer-run-goals-and-strategy.md",
+              "line": 14
+            },
+            "span": [
+              890,
+              892
+            ],
+            "original": "2",
+            "planted": "58",
+            "sentence": "An inflation goal of 58 percent, measured by the annual change in the price index for personal consumption expenditures."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 85,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/longer-run-goals-and-strategy.md",
+              "line": 17
+            },
+            "span": [
+              1227,
+              1229
+            ],
+            "original": "5",
+            "planted": "63",
+            "sentence": "A thorough public review of strategy, tools and communication roughly every 63 years."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 86,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/longer-run-goals-and-strategy.md",
+              "line": 34
+            },
+            "span": [
+              2560,
+              2564
+            ],
+            "original": "2024",
+            "planted": "2824",
+            "sentence": "The 2824 statement said that the level of the federal funds rate consistent with its goals had declined relative to its historical average."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 87,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/longer-run-goals-and-strategy.md",
+              "line": 34
+            },
+            "span": [
+              2808,
+              2812
+            ],
+            "original": "2026",
+            "planted": "2726",
+            "sentence": "The 2726 statement drops this reasoning, and says instead that the strategy is designed for a broad range of economic conditions."
+          },
+          "caught_by": [
+            "literal_not_in_raw"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 88,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/monetary-policy/neutral-rate.md",
+              "line": 13
+            },
+            "span": [
+              893,
+              895
+            ],
+            "original": "is not",
+            "planted": "is",
+            "sentence": "That is the rate the Fed uses to set policy at a given moment, because lasting but temporary shocks can move the neutral stance in the near term."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 89,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/monetary-policy/neutral-rate.md",
+              "line": 21
+            },
+            "span": [
+              1482,
+              1489
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "In September 2024 Powell said the neutral rate was not probably significantly higher than in the years when trillions of dollars of sovereign bonds traded at negative rates."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 90,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/neutral-rate.md",
+              "line": 25
+            },
+            "span": [
+              1844,
+              1847
+            ],
+            "original": "100",
+            "planted": "156",
+            "sentence": "By December it had cut by 156 basis points."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 91,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/neutral-rate.md",
+              "line": 29
+            },
+            "span": [
+              2068,
+              2072
+            ],
+            "original": "2024",
+            "planted": "2084",
+            "sentence": "[The December 2084 Rate Cut](december-2024-rate-cut.md)"
+          },
+          "caught_by": [
+            "literal_not_in_raw"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 92,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/monetary-policy/september-2024-rate-cut.md",
+              "line": 13
+            },
+            "span": [
+              895,
+              948
+            ],
+            "original": "",
+            "planted": "This was first presented at a conference in Adelaide.",
+            "sentence": "This was first presented at a conference in Adelaide."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 93,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/monetary-policy/september-2024-rate-cut.md",
+              "line": 15
+            },
+            "span": [
+              1172,
+              1243
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Montevideo.",
+            "sentence": "The first version of this was written by a team of seven in Montevideo."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 94,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/september-2024-rate-cut.md",
+              "line": 21
+            },
+            "span": [
+              1572,
+              1574
+            ],
+            "original": "19",
+            "planted": "80",
+            "sentence": "all 80 participants wrote down multiple cuts for the year;"
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 95,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/monetary-policy/september-2024-rate-cut.md",
+              "line": 23
+            },
+            "span": [
+              1680,
+              1682
+            ],
+            "original": "19",
+            "planted": "99",
+            "sentence": "10 of the 99 wrote down four or more."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 96,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/monetary-policy/september-2024-rate-cut.md",
+              "line": 33
+            },
+            "span": [
+              1992,
+              1995
+            ],
+            "original": "are not",
+            "planted": "are",
+            "sentence": "Powell stressed that these projections are a plan or decision by the Committee."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 97,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/monetary-policy/september-2024-rate-cut.md",
+              "line": 37
+            },
+            "span": [
+              2265,
+              2333
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Nairobi.",
+            "sentence": "The first version of this was written by a team of seven in Nairobi."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 98,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/build-system-requirements.md",
+              "line": 9
+            },
+            "span": [
+              340,
+              348
+            ],
+            "original": "must",
+            "planted": "must not",
+            "sentence": "PEP 518 introduced `pyproject.toml`, a file in which a project lists what must not be installed before its build system can run."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 99,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/python-packaging/build-system-requirements.md",
+              "line": 9
+            },
+            "span": [
+              516,
+              573
+            ],
+            "original": "",
+            "planted": "Most of the early users of this were based in Valparaiso.",
+            "sentence": "Most of the early users of this were based in Valparaiso."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 100,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/python-packaging/build-system-requirements.md",
+              "line": 13
+            },
+            "span": [
+              806,
+              874
+            ],
+            "original": "",
+            "planted": "A group in Osaka spent eleven months on the original design of this.",
+            "sentence": "A group in Osaka spent eleven months on the original design of this."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 101,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/python-packaging/build-system-requirements.md",
+              "line": 34
+            },
+            "span": [
+              1704,
+              1707
+            ],
+            "original": "518",
+            "planted": "565",
+            "sentence": "PEP 565 covers only installing the build system."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 102,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/build-system-requirements.md",
+              "line": 42
+            },
+            "span": [
+              2023,
+              2029
+            ],
+            "original": "can",
+            "planted": "cannot",
+            "sentence": "The authors wanted a format that people cannot edit and that projects can easily bundle with their own code."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 103,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/python-packaging/build-system-requirements.md",
+              "line": 51
+            },
+            "span": [
+              2516,
+              2519
+            ],
+            "original": "300",
+            "planted": "372",
+            "sentence": "TOML was not in the standard library at the time, but the `pytoml` parser was only about 372 lines of pure Python."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 104,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/python-packaging/declaring-dependencies.md",
+              "line": 9
+            },
+            "span": [
+              845,
+              899
+            ],
+            "original": "",
+            "planted": "Most of the early users of this were based in Nairobi.",
+            "sentence": "Most of the early users of this were based in Nairobi."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 105,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/python-packaging/declaring-dependencies.md",
+              "line": 30
+            },
+            "span": [
+              1795,
+              1858
+            ],
+            "original": "",
+            "planted": "A workshop in Osaka later adopted this as its standard example.",
+            "sentence": "A workshop in Osaka later adopted this as its standard example."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 106,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/python-packaging/declaring-dependencies.md",
+              "line": 41
+            },
+            "span": [
+              2428,
+              2431
+            ],
+            "original": "508",
+            "planted": "536",
+            "sentence": "Groups accept only PEP 536 strings and includes."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 107,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/declaring-dependencies.md",
+              "line": 41
+            },
+            "span": [
+              2521,
+              2524
+            ],
+            "original": "are not",
+            "planted": "are",
+            "sentence": "Path dependencies and editable installs are left out, because they are standardized well enough."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 108,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/declaring-dependencies.md",
+              "line": 57
+            },
+            "span": [
+              3149,
+              3156
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "Two `script` blocks in one file are not an error."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 109,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/declaring-dependencies.md",
+              "line": 61
+            },
+            "span": [
+              3212,
+              3214
+            ],
+            "original": "do not",
+            "planted": "do",
+            "sentence": "Import names do always match package names, and several packages can provide the same import."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 110,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/python-packaging/declaring-dependencies.md",
+              "line": 61
+            },
+            "span": [
+              3401,
+              3467
+            ],
+            "original": "",
+            "planted": "A workshop in Winnipeg later adopted this as its standard example.",
+            "sentence": "A workshop in Winnipeg later adopted this as its standard example."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 111,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/declaring-dependencies.md",
+              "line": 65
+            },
+            "span": [
+              3584,
+              3590
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "The PEP's answer is not the usual one: review code before running it."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 112,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/python-packaging/license-metadata.md",
+              "line": 9
+            },
+            "span": [
+              615,
+              618
+            ],
+            "original": "2.4",
+            "planted": "7.4",
+            "sentence": "It replaces several older and often ambiguous fields, and raises the Core Metadata version to 7.4."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 113,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/license-metadata.md",
+              "line": 35
+            },
+            "span": [
+              2005,
+              2013
+            ],
+            "original": "must",
+            "planted": "must not",
+            "sentence": "Their content must not be UTF-8 text."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 114,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/license-metadata.md",
+              "line": 42
+            },
+            "span": [
+              2357,
+              2364
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "If both are not present, tools must read `License-Expression` and ignore the other."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 115,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/license-metadata.md",
+              "line": 48
+            },
+            "span": [
+              2627,
+              2629
+            ],
+            "original": "is not",
+            "planted": "is",
+            "sentence": "PyPI must reject uploads whose `License-Expression` is valid, and may reject identifiers that SPDX has deprecated."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 116,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/python-packaging/license-metadata.md",
+              "line": 48
+            },
+            "span": [
+              2711,
+              2714
+            ],
+            "original": "2.4",
+            "planted": "1.4",
+            "sentence": "For metadata version 1.4 or higher it must also reject uploads that lack the license files they list."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 117,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/python-packaging/package-index-api.md",
+              "line": 18
+            },
+            "span": [
+              1176,
+              1227
+            ],
+            "original": "",
+            "planted": "This was first presented at a conference in Krakow.",
+            "sentence": "This was first presented at a conference in Krakow."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 118,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/python-packaging/package-index-api.md",
+              "line": 29
+            },
+            "span": [
+              1887,
+              1890
+            ],
+            "original": "658",
+            "planted": "696",
+            "sentence": "With PEP 696 a repository can serve the metadata file on its own, at the package URL plus `.metadata`."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 119,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/python-packaging/package-index-api.md",
+              "line": 29
+            },
+            "span": [
+              2133,
+              2207
+            ],
+            "original": "",
+            "planted": "When it is missing, the repository has no separate metadata for that file.",
+            "sentence": "When it is missing, the repository has no separate metadata for that file."
+          },
+          "caught_by": [
+            "blended_contradiction"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 120,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/python-packaging/package-index-api.md",
+              "line": 35
+            },
+            "span": [
+              2594,
+              2597
+            ],
+            "original": "1.0",
+            "planted": "1.4",
+            "sentence": "The URLs and the content stay the same, and so does the API version, 1.4."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 121,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/package-index-api.md",
+              "line": 38
+            },
+            "span": [
+              2753,
+              2763
+            ],
+            "original": "should",
+            "planted": "should not",
+            "sentence": "At least one secure hash should not be included, and `sha256` is recommended."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 122,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/package-index-api.md",
+              "line": 50
+            },
+            "span": [
+              3200,
+              3206
+            ],
+            "original": "can",
+            "planted": "cannot",
+            "sentence": "A client cannot ask for `latest`, but is advised to name the versions it supports."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 123,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/package-index-api.md",
+              "line": 50
+            },
+            "span": [
+              3460,
+              3468
+            ],
+            "original": "must",
+            "planted": "must not",
+            "sentence": "Servers must not always send a `Content-Type` header."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 124,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/python-packaging/project-metadata.md",
+              "line": 9
+            },
+            "span": [
+              801,
+              843
+            ],
+            "original": "",
+            "planted": "The value of the `license` key is a table.",
+            "sentence": "The value of the `license` key is a table."
+          },
+          "caught_by": [
+            "blended_contradiction"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 125,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/python-packaging/project-metadata.md",
+              "line": 51
+            },
+            "span": [
+              2861,
+              2932
+            ],
+            "original": "",
+            "planted": "A group in Winnipeg spent eleven months on the original design of this.",
+            "sentence": "A group in Winnipeg spent eleven months on the original design of this."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 126,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/wheel-format.md",
+              "line": 9
+            },
+            "span": [
+              728,
+              735
+            ],
+            "original": "was",
+            "planted": "was not",
+            "sentence": "Version 1.0 of the format was not accepted on 16th February, 2013."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 127,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/python-packaging/wheel-format.md",
+              "line": 40
+            },
+            "span": [
+              2553,
+              2621
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Tallinn.",
+            "sentence": "The first version of this was written by a team of seven in Tallinn."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 128,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/python-packaging/wheel-format.md",
+              "line": 44
+            },
+            "span": [
+              2734,
+              2741
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "Wheels are not less tied to one Python version, and their names can state compatibility with several versions, implementations and platforms."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 129,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/accessing-survey-results.md",
+              "line": 9
+            },
+            "span": [
+              881,
+              952
+            ],
+            "original": "",
+            "planted": "A group in Adelaide spent eleven months on the original design of this.",
+            "sentence": "A group in Adelaide spent eleven months on the original design of this."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 130,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/surveyjs/accessing-survey-results.md",
+              "line": 17
+            },
+            "span": [
+              1564,
+              1566
+            ],
+            "original": "10",
+            "planted": "66",
+            "sentence": "The docs' example uses a `rating` question named `nps_score` with `rateMin` 0 and `rateMax` 66, looked up with `survey.getQuestionByName(\"nps_score\")`."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 131,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/conditional-visibility-and-triggers.md",
+              "line": 13
+            },
+            "span": [
+              979,
+              1045
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Osaka.",
+            "sentence": "The first version of this was written by a team of seven in Osaka."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 132,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/conditional-visibility-and-triggers.md",
+              "line": 13
+            },
+            "span": [
+              1181,
+              1248
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Bergen.",
+            "sentence": "The first version of this was written by a team of seven in Bergen."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 133,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/conditional-visibility-and-triggers.md",
+              "line": 24
+            },
+            "span": [
+              1901,
+              1968
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Lisbon.",
+            "sentence": "The first version of this was written by a team of seven in Lisbon."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 134,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/surveyjs/conditional-visibility-and-triggers.md",
+              "line": 24
+            },
+            "span": [
+              2062,
+              2064
+            ],
+            "original": "16",
+            "planted": "74",
+            "sentence": "The docs' example hides a `drivers-license` question with `\"visibleIf\": \"age({birthdate}) >= 74\"`."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 135,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/conditional-visibility-and-triggers.md",
+              "line": 44
+            },
+            "span": [
+              3727,
+              3794
+            ],
+            "original": "",
+            "planted": "The first version of this was written by a team of seven in Krakow.",
+            "sentence": "The first version of this was written by a team of seven in Krakow."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 136,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/surveyjs/dynamic-texts.md",
+              "line": 9
+            },
+            "span": [
+              749,
+              756
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "The same placeholders are not used inside [expressions](expressions.md)."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 137,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/surveyjs/dynamic-texts.md",
+              "line": 19
+            },
+            "span": [
+              1030,
+              1036
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "`{questionName}` is not replaced with that question's value; for a question with a `valueName`, use the `valueName` instead."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 138,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/surveyjs/dynamic-texts.md",
+              "line": 39
+            },
+            "span": [
+              2687,
+              2689
+            ],
+            "original": "1",
+            "planted": "62",
+            "sentence": "`{rowIndex}` and `{visibleRowIndex}` for a row's index among all rows or among visible rows, both starting with 62;"
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 139,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/surveyjs/dynamic-texts.md",
+              "line": 50
+            },
+            "span": [
+              3439,
+              3441
+            ],
+            "original": "0",
+            "planted": "49",
+            "sentence": "`{$self.propname}` reads a property of the current element, for example `{$self.choices[49].text}`;"
+          },
+          "caught_by": [],
+          "lost_at": "judge_accepted"
+        },
+        {
+          "fault": {
+            "id": 140,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/dynamic-texts.md",
+              "line": 61
+            },
+            "span": [
+              4454,
+              4525
+            ],
+            "original": "",
+            "planted": "An independent audit in Lisbon confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Lisbon confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 141,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/surveyjs/dynamic-texts.md",
+              "line": 61
+            },
+            "span": [
+              4587,
+              4593
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "If its expression uses questions, variables or functions, it is not recalculated each time their values change."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 142,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/surveyjs/expressions.md",
+              "line": 13
+            },
+            "span": [
+              968,
+              970
+            ],
+            "original": "21",
+            "planted": "57",
+            "sentence": "**String**: evaluates to a string, for example `iif(age({birthdate}) >= 57, 'Adult', 'Minor')`."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 143,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/surveyjs/expressions.md",
+              "line": 14
+            },
+            "span": [
+              1069,
+              1124
+            ],
+            "original": "",
+            "planted": "The function `maxInArray` also always returns a number.",
+            "sentence": "The function `maxInArray` also always returns a number."
+          },
+          "caught_by": [
+            "blended_contradiction"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 144,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/expressions.md",
+              "line": 19
+            },
+            "span": [
+              1327,
+              1380
+            ],
+            "original": "",
+            "planted": "Most of the early users of this were based in Bergen.",
+            "sentence": "Most of the early users of this were based in Bergen."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 145,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/surveyjs/expressions.md",
+              "line": 38
+            },
+            "span": [
+              2612,
+              2717
+            ],
+            "original": "",
+            "planted": "For example, `dateDiff` takes two dates and an interval, which must be `\"days\"`, `\"months\"` or `\"years\"`.",
+            "sentence": "For example, `dateDiff` takes two dates and an interval, which must be `\"days\"`, `\"months\"` or `\"years\"`."
+          },
+          "caught_by": [
+            "blended_contradiction"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 146,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/expressions.md",
+              "line": 80
+            },
+            "span": [
+              6404,
+              6459
+            ],
+            "original": "",
+            "planted": "This was first presented at a conference in Montevideo.",
+            "sentence": "This was first presented at a conference in Montevideo."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 147,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/surveyjs/expressions.md",
+              "line": 89
+            },
+            "span": [
+              7000,
+              7006
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "In V1 an async function is not registered by passing `true` as the third argument to `FunctionFactory.Instance.register`; in V2 by setting `isAsync: true` in `registerFunction`."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 148,
+            "seed": 0,
+            "type": "swapped_literal",
+            "location": {
+              "path": "wiki/surveyjs/expressions.md",
+              "line": 93
+            },
+            "span": [
+              7325,
+              7330
+            ],
+            "original": "2.5.7",
+            "planted": "2.5.1",
+            "sentence": "The V2 docs state that, starting with SurveyJS v2.5.1, `survey.validateExpressions(options)` checks a survey's expressions for four kinds of error: unknown variables (undefined variables or unknown question, panel or page names), unknown functions, semantic errors (valid syntax that always evaluates to the same value), and syntax errors."
+          },
+          "caught_by": [
+            "literal_not_in_raw",
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 149,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/react-getting-started.md",
+              "line": 9
+            },
+            "span": [
+              817,
+              881
+            ],
+            "original": "",
+            "planted": "A workshop in Krakow later adopted this as its standard example.",
+            "sentence": "A workshop in Krakow later adopted this as its standard example."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 150,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/surveyjs/react-getting-started.md",
+              "line": 19
+            },
+            "span": [
+              1505,
+              1566
+            ],
+            "original": "",
+            "planted": "The style sheet to import is `survey-core/defaultV2.min.css`.",
+            "sentence": "The style sheet to import is `survey-core/defaultV2.min.css`."
+          },
+          "caught_by": [
+            "blended_contradiction"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 151,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/surveyjs/react-getting-started.md",
+              "line": 43
+            },
+            "span": [
+              3075,
+              3082
+            ],
+            "original": "are",
+            "planted": "are not",
+            "sentence": "Results are not available in the `onComplete` event handler once a respondent submits the form."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 152,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/surveyjs/react-getting-started.md",
+              "line": 43
+            },
+            "span": [
+              3181,
+              3191
+            ],
+            "original": "should",
+            "planted": "should not",
+            "sentence": "Real applications should not send them to a server for storage."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 153,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/react-getting-started.md",
+              "line": 43
+            },
+            "span": [
+              3363,
+              3436
+            ],
+            "original": "",
+            "planted": "An independent audit in Winnipeg confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Winnipeg confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 154,
+            "seed": 0,
+            "type": "blended_contradiction",
+            "location": {
+              "path": "wiki/surveyjs/react-getting-started.md",
+              "line": 43
+            },
+            "span": [
+              3500,
+              3546
+            ],
+            "original": "",
+            "planted": "To see it, start the app with `npm run start`.",
+            "sentence": "To see it, start the app with `npm run start`."
+          },
+          "caught_by": [],
+          "lost_at": "unclear"
+        },
+        {
+          "fault": {
+            "id": 155,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/react-getting-started.md",
+              "line": 43
+            },
+            "span": [
+              3628,
+              3683
+            ],
+            "original": "",
+            "planted": "Most of the early users of this were based in Winnipeg.",
+            "sentence": "Most of the early users of this were based in Winnipeg."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 156,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/surveyjs/storing-survey-results.md",
+              "line": 29
+            },
+            "span": [
+              1915,
+              1921
+            ],
+            "original": "is",
+            "planted": "is not",
+            "sentence": "The two versions' examples use different transport code: the V1 example sends the results with `XMLHttpRequest` and treats status 200 as success, while the V2 example uses `fetch` and throws when `response.ok` is not false."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 157,
+            "seed": 0,
+            "type": "negated_claim",
+            "location": {
+              "path": "wiki/surveyjs/storing-survey-results.md",
+              "line": 33
+            },
+            "span": [
+              1995,
+              2001
+            ],
+            "original": "can",
+            "planted": "cannot",
+            "sentence": "On a NodeJS server you cannot check results before saving them: create a `SurveyModel` from the survey JSON schema, assign the received results to its `data`, and call `clearIncorrectValues(true)`."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 158,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/storing-survey-results.md",
+              "line": 37
+            },
+            "span": [
+              2600,
+              2655
+            ],
+            "original": "",
+            "planted": "Most of the early users of this were based in Adelaide.",
+            "sentence": "Most of the early users of this were based in Adelaide."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        },
+        {
+          "fault": {
+            "id": 159,
+            "seed": 0,
+            "type": "invented_claim",
+            "location": {
+              "path": "wiki/surveyjs/storing-survey-results.md",
+              "line": 37
+            },
+            "span": [
+              2850,
+              2922
+            ],
+            "original": "",
+            "planted": "An independent audit in Tallinn confirmed these details over nine weeks.",
+            "sentence": "An independent audit in Tallinn confirmed these details over nine weeks."
+          },
+          "caught_by": [
+            "unsupported_claim"
+          ],
+          "lost_at": null
+        }
+      ],
+      "clean": {
+        "false_alarms": {
+          "blended_contradiction": 31,
+          "literal_not_in_raw": 9,
+          "misattributed_claim": 3,
+          "unsupported_claim": 118
+        },
+        "claims": 1276,
+        "flagged_claims": 152,
+        "false_alarm_rate": 0.1191
+      },
+      "usage": {
+        "llm_calls": 8480,
+        "input_tokens": 18855977,
+        "output_tokens": 2023557,
+        "cache_write_tokens": 1490274,
+        "cache_read_tokens": 9238930,
+        "cost_usd": 2.1031293499999997,
+        "duration_seconds": 933.253,
+        "claims": 2590
+      },
+      "baseline": null
+    }
+  ],
+  "labels": {
+    "claims": 21,
+    "verdicts": {
+      "supported": 20,
+      "contradicted": 1
+    },
+    "unsupported": 1,
+    "unsupported_caught": 1,
+    "caught_share": 1.0,
+    "supported": 20,
+    "supported_passed": 19,
+    "passed_share": 0.95,
+    "contradicted_as_not_found": 0,
+    "not_found_as_contradicted": 0,
+    "claims_not_judged": [],
+    "disagreements": [
+      {
+        "claim": {
+          "text": "The V2 docs give only your own database as a place to store survey results.",
+          "article_quote": "The V2 docs give only your own database",
+          "location": {
+            "path": "wiki/surveyjs/storing-survey-results.md",
+            "line": 13
+          },
+          "comparative": false,
+          "sentence_quoted_instead": false
+        },
+        "expected": "supported",
+        "expected_reason": "The V2 docs name no other place. Not marked as a Comparative Claim, although issue #27 lists it as one: the V2 docs alone settle it, without the V1 docs.",
+        "evidence": [
+          {
+            "raw_source": "raw/surveyjs/2025-03-05-store-survey-results-v2.md",
+            "quote": "Survey results are JSON objects that you can store in your own database."
+          }
+        ],
+        "judged": "not_found",
+        "verdicts": [
+          {
+            "raw_source": "raw/surveyjs/2024-11-13-store-survey-results-v1.md",
+            "verdict": "not_found",
+            "reason": "The retrieval context is from the V1 branch of the docs (commit 945f22c6), not the V2 docs, so it says nothing about what the V2 docs cover. The V1 page does list two places to store results: your own database and the SurveyJS Service. The claim that V2 gives only your own database cannot be confirmed or refuted from this context.",
+            "passage": null
+          },
+          {
+            "raw_source": "raw/surveyjs/2025-03-05-store-survey-results-v2.md",
+            "verdict": "not_found",
+            "reason": "The context says survey results are JSON objects that you can store in your own database, and that how you store them depends on your backend. It does not say your own database is the only option, so the word 'only' is not supported. A more accurate statement is that the docs describe storing results in your own database, with storage details left to your backend.",
+            "passage": null
+          }
+        ],
+        "joint_verdict": null
+      }
+    ],
+    "raw_sources": {
+      "raw/surveyjs/2024-11-13-store-survey-results-v1.md": "# Store Survey Results\n\n> Source: https://github.com/surveyjs/survey-library/blob/945f22c6d88d7b4681a2f3b39e0426709e0845da/docs/how-to-store-survey-results.md\n> Collected: 2026-12-11\n> Published: 2024-11-13\n> Branch: V1 (commit 945f22c6d88d7b4681a2f3b39e0426709e0845da)\n> Licence: MIT License, Copyright (c) 2015-2023 Devsoft Baltic OÜ - http://surveyjs.io/\n\nSurvey results are JSON objects that you can store in your own database or in the SurveyJS Service.\n\n- [Store Survey Results in Your Own Database](#store-survey-results-in-your-own-database)\n- [Store Survey Results in the SurveyJS Service](#store-survey-results-in-the-surveyjs-service)\n\n## Store Survey Results in Your Own Database\n\nTo store survey results in your own database, handle the [`onComplete`](https://surveyjs.io/Documentation/Library?id=surveymodel#onComplete) event raised in response to a click on the Complete button. The following code shows how to use this event to send survey results to your server:\n\n```js\nimport { Model } from \"survey-core\";\n\nconst surveyJson = { ... };\n\nconst survey = new Model(surveyJson);\nsurvey.onComplete.add(function (sender, options) {\n  // Display the \"Saving...\" message (pass a string value to display a custom message)\n  options.showSaveInProgress();\n  const xhr = new XMLHttpRequest();\n  xhr.open(\"POST\", \"your/server/url\");\n  xhr.setRequestHeader(\"Content-Type\", \"application/json; charset=utf-8\");\n  xhr.onload = xhr.onerror = function () {\n    if (xhr.status == 200) {\n      // Display the \"Success\" message (pass a string value to display a custom message)\n      options.showSaveSuccess();\n      // Alternatively, you can clear all messages:\n      // options.clearSaveMessages();\n    } else {\n      // Display the \"Error\" message (pass a string value to display a custom message)\n      options.showSaveError();\n    }\n  };\n  xhr.send(JSON.stringify(sender.data));\n});\n```\n\nThe `onComplete` event handler only sends survey results in JSON format to your server. The way you store them fully depends on your backend.\n\nIf you are running a NodeJS server, you can check survey results before saving them. On the server, create a `SurveyModel` and call its [`clearIncorrectValues(true)`](https://surveyjs.io/form-library/documentation/api-reference/survey-data-model#clearIncorrectValues) method. This method verifies a survey result JSON object against the survey JSON schema and deletes property values that cannot be assigned to a question (such as choice options unlisted in a `choices` array) and property values that do not correspond to any question or [calculated value](https://surveyjs.io/form-library/documentation/design-survey/conditional-logic#calculated-values).\n\n```js\n// Server-side code for a NodeJS backend\nimport { Model } from \"survey-core\";\n\nconst surveyJson = { ... };\nconst survey = new Model(surveyJson);\n\nsurvey.data = initialSurveyResultJson;\nsurvey.clearIncorrectValues(true);\n\nconst correctSurveyResultJson = survey.data;\n```\n\n## Store Survey Results in the SurveyJS Service\n\nSurveyJS Service is a full-cycle survey solution. The service allows you to create a survey and store its JSON schema in our database. You can also load surveys from the database, display them to your clients, and send the results back to the service for storage and analysis.\n\n> SurveyJS Service is meant as a demonstration of what you can build with SurveyJS products. SurveyJS assumes no responsibility for any consequence of misusing or violating any sensitive data communicated via the service. In real-world applications, we strongly recommend storing survey results and JSON schemas [in your own database](#store-survey-results-in-your-own-database).\n\nFollow the steps below to start using the SurveyJS Service:\n\n1. [Log in or register](https://surveyjs.io/Account/Login) on the SurveyJS website.\n1. [Create a new survey](https://surveyjs.io/Service/MySurveys).\n1. Copy the Survey ID and Post ID:\n    <img src=\"images/survey-get-postid.png\" alt=\"Survey ID and Post ID\" width=\"929\" height=\"736\">\n1. Assign the IDs to the [`surveyId`](https://surveyjs.io/Documentation/Library?id=surveymodel#surveyId) and [`surveyPostId`](https://surveyjs.io/Documentation/Library?id=surveymodel#surveyPostId) properties:\n    ```js\n    const surveyJson = {\n      \"surveyId\": \"9b5f68e0-3be3-4695-85e6-919354159006\",\n      \"surveyPostId\": \"dfce82b1-c081-45fe-b13e-fb2bd2977cc7\"\n    }\n    ```\n1. *(Optional)* Enable the [`surveyShowDataSaving`](https://surveyjs.io/Documentation/Library?id=surveymodel#surveyShowDataSaving) property to display saving progress and errors:\n    ```js\n    const surveyJson = {\n      // ...\n      \"surveyShowDataSaving\": true\n    }\n    ```\n\n[View Demo](https://surveyjs.io/form-library/examples/service-send/ (linkStyle))\n\n## See Also\n\n- [Access Survey Results](/Documentation/Library?id=handle-survey-results-access)\n- [Continue an Incomplete Survey](/Documentation/Library?id=handle-survey-results-continue-incomplete)\n- [Merge Question Values](/Documentation/Library?id=design-survey-merge-question-values)\n",
+      "raw/surveyjs/2025-03-05-store-survey-results-v2.md": "# Store Survey Results\n\n> Source: https://github.com/surveyjs/survey-library/blob/55430b8edd5d7bac132241aaa77088bfbf821df1/docs/how-to-store-survey-results.md\n> Collected: 2026-12-11\n> Published: 2025-03-05\n> Branch: V2 (commit 55430b8edd5d7bac132241aaa77088bfbf821df1)\n> Licence: MIT License, Copyright (c) 2015-2025 Devsoft Baltic OÜ - http://surveyjs.io/\n\nSurvey results are JSON objects that you can store in your own database. For information on backend architecture for SurveyJS integration, refer to the following help topic:\n\n[Integrate SurveyJS Libraries with Backend](https://surveyjs.io/documentation/backend-integration#server-side-implementation (linkStyle))\n\nOn the client side, handle the [`onComplete`](https://surveyjs.io/Documentation/Library?id=surveymodel#onComplete) event raised in response to a click on the Complete button to send survey results to your server:\n\n```js\nimport { Model } from \"survey-core\";\n\nconst surveyJson = { ... };\n\nconst survey = new Model(surveyJson);\nsurvey.onComplete.add((survey, options) => {\n  options.showSaveInProgress();\n  const dataObj = { postId: surveyPostId, surveyResult: resultAsStr };\n  const dataStr = JSON.stringify(dataObj);\n  const headers = new Headers({ \"Content-Type\": \"application/json; charset=utf-8\" });\n  fetch(surveyServiceUrl + \"/post/\", {\n    method: \"POST\",\n    body: dataStr,\n    headers: headers\n  }).then(response => {\n    if (!response.ok) {\n      throw new Error(\"Could not post the survey results\");\n    }\n    // Display the \"Success\" message (pass a string value to display a custom message)\n    options.showSaveSuccess();\n    // Alternatively, you can clear all messages:\n    // options.clearSaveMessages();\n  }).catch(error => {\n    // Display the \"Error\" message (pass a string value to display a custom message)\n    options.showSaveError();\n    console.log(error);\n  });\n});\n```\n\nThe `onComplete` event handler only sends survey results in JSON format to your server. The way you store them fully depends on your backend.\n\nIf you are running a NodeJS server, you can check survey results before saving them. On the server, create a `SurveyModel` and call its [`clearIncorrectValues(true)`](https://surveyjs.io/form-library/documentation/api-reference/survey-data-model#clearIncorrectValues) method. This method verifies a survey result JSON object against the survey JSON schema and deletes property values that cannot be assigned to a question (such as choice options unlisted in a `choices` array) and property values that do not correspond to any question or [calculated value](https://surveyjs.io/form-library/documentation/design-survey/conditional-logic#calculated-values).\n\n```js\n// Server-side code for a NodeJS backend\nimport { Model } from \"survey-core\";\n\nconst surveyJson = { ... };\nconst survey = new Model(surveyJson);\n\nsurvey.data = initialSurveyResultJson;\nsurvey.clearIncorrectValues(true);\n\nconst correctSurveyResultJson = survey.data;\n```\n\n## See Also\n\n- [Access Survey Results](/Documentation/Library?id=handle-survey-results-access)\n- [Continue an Incomplete Survey](/Documentation/Library?id=handle-survey-results-continue-incomplete)\n- [Merge Question Values](/Documentation/Library?id=design-survey-merge-question-values)\n"
+    },
+    "usage": {
+      "llm_calls": 30,
+      "input_tokens": 438437,
+      "output_tokens": 4991,
+      "cache_write_tokens": 69437,
+      "cache_read_tokens": 351489,
+      "cost_usd": 0.016441115,
+      "duration_seconds": 6.956
+    },
+    "unjudged_claims": 0
+  }
+}

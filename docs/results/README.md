@@ -6,18 +6,54 @@ are from 2026-12-12, with Claude Haiku (`claude-haiku-5-5`), except one that ext
 results mean for your Wiki, and
 [explains recall and precision](../strengths-and-limits.md#two-words-recall-and-precision).
 
-There are four sets of runs:
-- **[The new extraction](#the-new-extraction)** is the newest. The evaluator caught 152 of 159 Planted
+There are five sets of runs:
+- **[Two fixes to the extraction](#two-fixes-to-the-extraction)** is the newest. One run on the sample shows
+  no difference larger than chance: 150 of 159 Planted Faults caught, against 152 before.
+- **[The new extraction](#the-new-extraction)** is the version before that. The evaluator caught 152 of 159 Planted
   Faults on the sample (96%) and 156 of 161 on the Held-out Wiki (97%), in one run each. These are planted
   faults, so don't expect the same share of real mistakes. It flagged 10% and 11% of the Claims in the
   unmodified Wikis. Extracting with Claude Sonnet was not shown to be better.
-- **[The starting point](#the-starting-point-of-the-benchmark)** is the version before that. On the sample,
+- **[The starting point](#the-starting-point-of-the-benchmark)** is the version before the new extraction. On the sample,
   the evaluator caught 84% and 86% of about 160 Planted Faults in two runs. On the Held-out Wiki it caught
   88%. It flagged 10% to 12% of the Claims in the unmodified Wikis.
 - **[The judge on RAGTruth](#the-judge-on-ragtruth)** tests only the judge, on real mistakes made by
   LLMs. It caught 85 of 100 unsupported sentences and passed 84 of 100 supported ones.
 - **[Older runs on 6 Articles](#older-runs-on-6-articles)** are kept for the checked Findings and the
   comparison with Ragas. Don't compare their numbers with the others.
+
+## Two fixes to the extraction
+
+Two weak spots were fixed after the runs of [the new extraction](#the-new-extraction)
+([#80](https://github.com/amitbaz/llm-wiki-eval/issues/80)): the second question about a sentence could
+replace a good Claim, and "$5 million" could become "$5" unnoticed. This run checks that the fixes broke
+nothing. The seed, the faults and the options are the same.
+
+| Haiku, sample | Before | After |
+| --- | --- | --- |
+| Evaluator | `4db6896` | `1cc044a` |
+| **Faults caught** | 152 of 159 (96%) | 150 of 159 (94%) |
+| Swapped literal | 48 of 50 | 45 of 50 |
+| Invented claim | 50 of 50 | 50 of 50 |
+| Negated claim | 47 of 50 | 48 of 50 |
+| Blended contradiction | 7 of 9 | 7 of 9 |
+| **Claims flagged in the unmodified copy** | 131 of 1279 (10%) | 152 of 1276 (12%) |
+| **Cost of `eval` per Article** | $0.030 | $0.031 |
+| Labels: Unsupported Claims caught | 1 of 1 | 1 of 1 |
+| Labels: Supported Claims passed | 19 of 20 | 19 of 20 |
+| Cost of the benchmark, with the labels | $2.10 | $2.10 |
+
+- **The faults caught did not change by more than chance**: 1 gained, 3 lost, p = 0.625
+  ([full comparison](extraction-fixes/before-vs-after.txt)). This shows neither a gain nor that there is no
+  small loss.
+- **The second fix could not matter here.** The sample has no number such as "$5 million". On the unmodified
+  copy the old and the new rule agree on every sentence. Only tests show that this fix works.
+- **More Claims were flagged: 152 instead of 131.** Two runs of one version have differed by 17
+  ([normal variation](#normal-variation)), so this can be chance, but one run can't rule out an effect of the
+  first fix. Nobody has checked these Claims.
+- **The new cost estimate held.** It says $1.05 for the sample, and judging the unmodified copy cost $1.01.
+
+The files are in [extraction-fixes/](extraction-fixes), of the same kinds as
+[those of the starting point](#files-of-the-starting-point).
 
 ## The new extraction
 
